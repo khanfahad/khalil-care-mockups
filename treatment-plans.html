@@ -268,7 +268,7 @@ body.show-spec .spec{ display:block; }
   </div>
   <nav class="tabs" aria-label="Screens"><div class="wrap" id="tabs"></div></nav>
 </header>
-<div class="wrap demo-note"><span><b>Sample data only.</b> Every patient here is made up. Edits stay in this browser so you can test freely.</span><button class="linkbtn" id="resetBtn" type="button">Reset the sample data</button></div>
+<div class="wrap demo-note"><span><b>Sample data only.</b> Every patient here is made up. Edits stay in this browser so you can test freely. <b>Updated Dec 1</b> with Dr. Muheeb's six suggestions.</span><button class="linkbtn" id="resetBtn" type="button">Reset the sample data</button></div>
 <main class="wrap" id="app"></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="modalRoot"></div>
@@ -460,17 +460,17 @@ const STARTERS = {
     },
     problems:[
       {els:["ihsas"],title:"Sadness, shame and the inner critic",words:"I feel heavy and empty, and I'm so hard on myself.",clinical:"Depressed mood with prominent shame and self-criticism",goal:"I want to feel like myself again and stop beating myself up.",
-       objectives:[o("Names the primary emotion under their low mood or anger, and the need beneath it (Inkishaf)",6)],
+       objectives:[o("Names the main feeling under their low mood or anger, and the need beneath it (Inkishaf: bringing it into the open)",6)],
        ivx:[0,9], tiip:"TIIP emotionally oriented therapy: arousal and awareness (Inkishaf); primary vs secondary emotions; regulation through muhasabah and muraqabah; two-chair self-critic work; the Prophetic du'a against al-hamm wa al-hazan."},
       {els:["aql"],title:"Hopeless and self-critical thinking",words:"Nothing will ever get better, and it's my fault.",clinical:"Hopelessness; cognitive distortions (personalization, overgeneralization)",goal:"I want to see things as they really are and have hope again.",
-       objectives:[o("Identifies their 3 most frequent negative thoughts and the distortions in them, using thought records",4),o("Uses RIDA or a thought record on their own at least 3 times a week",8)],
+       objectives:[o("Identifies their 3 most frequent negative thoughts and the distortions in them (the ways those thoughts bend the truth), using thought records (a worksheet for writing a thought down and checking it)",4),o("Uses RIDA (Recognize, Identify, Decouple, Alternative: catching an upsetting thought and finding a truer way to see it) or a thought record on their own at least 3 times a week",8)],
        ivx:[0,1,8], tiip:"TIIP cognitive therapy: Inkishaf of thoughts; RIDA (Recognize, Identify, Decouple, Alternative formulation); Qur'anic cognitive reappraisal; Socratic questioning. Draws on CBT."},
       {els:["nafs","ruh"],title:"Withdrawal, distance from Allah, and safety",words:"I've stopped doing everything, even praying, and I feel far from Allah.",clinical:"Behavioral withdrawal, anhedonia, spiritual disconnection; risk monitored",goal:"I want to get my life and my worship moving again.",
-       objectives:[o("Does at least 3 planned, valued activities a week (one with family or community)",4),o("Keeps the five daily prayers, or their chosen practice, at a sustainable dose on at least 5 days a week",6),o("When any risk is present: a safety plan by session 2, reviewed whenever risk changes",2)],
+       objectives:[o("Does at least 3 planned, valued activities a week (things that matter to them, one with family or community)",4),o("Keeps the five daily prayers, or their chosen practice, at a sustainable dose (an amount they can keep up) on at least 5 days a week",6),o("When any risk is present: a safety plan by session 2, reviewed whenever risk changes",2)],
        ivx:[0,9], tiip:"TIIP nafsani therapy: functional analysis; mujahadah and mukhalafah through riyadhat built up by tadrij; positive opposites. Spiritual: salat, tilawah, dhikr at a sustainable dose; suhbah. Draws on behavioral activation."}
     ],
     freq:"weekly8", sessions:14,
-    done:["Emotions and thoughts in I'tidal","A steady routine and practice of worship","A Muwasalah maintenance plan in place"]
+    done:["Emotions and thoughts in I'tidal (healthy balance)","A steady routine and practice of worship","A Muwasalah maintenance plan in place (a plan to keep the gains going after therapy)"]
   },
   anxiety:{
     label:"Anxiety (generalized)", dx:"F41.1",
@@ -483,17 +483,17 @@ const STARTERS = {
     },
     problems:[
       {els:["aql"],title:"Catastrophic worry and the demand for certainty",words:"My mind never stops worrying about what could go wrong.",clinical:"Excessive, hard-to-control worry",goal:"I want to stop worrying all the time.",
-       objectives:[o("Identifies their main worry thoughts and distortions, using a worry record",4),o("Uses RIDA, worry postponement or problem solving on most days, shown in a weekly log",6)],
+       objectives:[o("Identifies their main worry thoughts and distortions (the ways those thoughts bend the truth), using a worry record (a daily note of what they worried about)",4),o("Uses RIDA (catching an anxious thought and finding a truer way to see it), worry postponement (saving worries for a set worry time) or problem solving on most days, shown in a weekly log",6)],
        ivx:[0,1,8], tiip:"TIIP cognitive therapy: Inkishaf of worry thoughts; RIDA on anxious whispers; Qur'anic reappraisal of qadar and the unknown (ghayb). Draws on CBT for GAD."},
       {els:["nafs"],title:"Avoidance, safety behaviors and reassurance",words:"I avoid anything that makes me anxious and keep asking people if things will be okay.",clinical:"Avoidance and reassurance seeking maintaining anxiety",goal:"I want to stop letting fear decide what I do.",
-       objectives:[o("Builds an avoidance hierarchy and completes at least 5 steps",10),o("Reassurance seeking down by half, by self-report log",10)],
+       objectives:[o("Builds an avoidance hierarchy (a list of avoided situations, from easiest to hardest, to face one at a time) and completes at least 5 steps",10),o("Reassurance seeking (asking others again and again if things are okay) down by half, tracked in their own log",10)],
        ivx:[0,1], tiip:"TIIP nafsani therapy: functional analysis; hierarchy worked through by mukhalafah and mujahadah; riyadhat by tadrij; building himmah. Draws on graded exposure."},
       {els:["ruh","ihsas"],title:"Tawakkul and a restless heart",words:"I know I should trust Allah, but I feel I have to control everything, and I can't switch off at night.",clinical:"Restlessness, sleep-onset difficulty",goal:"I want to do my part and leave the rest to Allah, and feel calm.",
-       objectives:[o("Keeps a daily calming practice (dhikr, muraqabah or du'a) on at least 5 days a week",4),o("Steady sleep and wake time; asleep within 30 minutes on most nights",8)],
+       objectives:[o("Keeps a daily calming practice (dhikr: remembrance of Allah; muraqabah: quiet, mindful reflection; or du'a: personal prayer) on at least 5 days a week",4),o("Steady sleep and wake time; asleep within 30 minutes on most nights",8)],
        ivx:[0], tiip:"TIIP spiritual interventions: tawakkul at I'tidal; istikhara; morning and evening adhkar; dhikr and muraqabah. Draws on relaxation training."}
     ],
     freq:"weekly8", sessions:12,
-    done:["Back to the activities they had avoided","Tawakkul in balance","A Muwasalah maintenance plan in place"]
+    done:["Back to the activities they had avoided","Tawakkul (trust in Allah) in balance","A Muwasalah maintenance plan in place (a plan to keep the gains going after therapy)"]
   },
   trauma:{
     label:"Trauma (PTSD)", dx:"F43.10",
@@ -506,7 +506,7 @@ const STARTERS = {
     },
     problems:[
       {els:["ihsas"],title:"Fear, shame and safety",words:"I always feel on edge, and I feel dirty and ashamed.",clinical:"Hyperarousal; trauma-related shame",goal:"I want to feel safe and stop carrying this shame.",
-       objectives:[o("Current safety checked and a safety plan made",2),o("Uses at least 2 grounding practices when triggered",4)],
+       objectives:[o("Current safety checked and a safety plan made",2),o("Uses at least 2 grounding practices (ways to come back to the present, like slow breathing or naming what they see) when triggered (when something brings the memory back)",4)],
        ivx:[0,5,4], tiip:"TIIP emotionally oriented therapy: Murabatah as a safe haven; regulation before deep processing; changing emotion with emotion. Trauma-focused therapy (CPT, PE or EMDR) as the validated method."},
       {els:["aql","nafs"],title:"Stuck beliefs and avoidance",words:"I keep thinking it was my fault, and I avoid anything that reminds me.",clinical:"Self-blame; avoidance of trauma reminders",goal:"I want the memories to stop controlling my life.",
        objectives:[o("Belief that “it was my fault” down by half",12),o("Returns to at least 2 avoided places or activities",14)],
@@ -516,7 +516,7 @@ const STARTERS = {
        ivx:[0], tiip:"TIIP spiritual interventions: hard questions about qadar without rushing; Asma' al-Husna; protection adhkar at night; the du'a of Yunus; with consent, a trusted imam or scholar."}
     ],
     freq:"weekly", sessions:18,
-    done:["Intrusions and nightmares manageable","Back to daily life","A Muwasalah plan for future triggers"]
+    done:["Intrusions (unwanted memories) and nightmares manageable","Back to daily life","A Muwasalah plan (a plan to keep the gains going) for future triggers"]
   },
   ocd:{
     label:"Waswasa / OCD", dx:"F42.2",
@@ -529,17 +529,17 @@ const STARTERS = {
     },
     problems:[
       {els:["nafs"],title:"Compulsions, reassurance and avoidance",words:"I repeat my wudu and prayer again and again, and keep asking if it counts.",clinical:"Religious compulsions and reassurance seeking",goal:"I want to pray and make wudu once, and move on.",
-       objectives:[o("Completes at least 10 steps of the exposure hierarchy",14),o("Wudu in under 5 minutes; salah a typical length",12),o("Family agrees to a reassurance plan",4)],
+       objectives:[o("Completes at least 10 steps of the exposure hierarchy (a list of feared situations, from easiest to hardest, faced one at a time without the ritual)",14),o("Wudu (ablution) in under 5 minutes; salah (prayer) a typical length",12),o("Family agrees to a reassurance plan (how they will kindly respond when asked again and again if something counts)",4)],
        ivx:[0,2], tiip:"TIIP nafsani therapy: functional analysis; hierarchy by mukhalafah and mujahadah; riyadhat by tadrij; “if-then” rules for strong urges. Draws on ERP."},
       {els:["aql"],title:"Waswasa and the demand for certainty",words:"I can never be sure my wudu or prayer is valid.",clinical:"Obsessional doubt (scrupulosity)",goal:"I want to understand what my religion actually asks of me.",
-       objectives:[o("Keeps a daily log of whispers, urges, compulsions and triggers for the first 2 weeks",2),o("Explains the difference between their own thoughts and waswasa, and the ruling to disregard waswasa",4)],
+       objectives:[o("Keeps a daily log of whispers (waswasa), urges, compulsions (the repeated actions) and triggers (what sets them off) for the first 2 weeks",2),o("Explains the difference between their own thoughts and waswasa (intrusive whispers), and the religious ruling to disregard waswasa",4)],
        ivx:[0,8], tiip:"TIIP cognitive therapy: khawatir psychoeducation; externalization; defusion through RIDA (watch it doesn't become a ritual); fiqh-informed psychoeducation (al-yaqin la yazul bi al-shakk)."},
       {els:["ihsas","ruh"],title:"Fear, false guilt and worship as torment",words:"I'm scared Allah is angry with me, and prayer feels like a test I keep failing.",clinical:"Fear and false guilt in worship",goal:"I want worship to feel close and peaceful again.",
-       objectives:[o("Fear during salah down by half",14),o("Describes Allah's mercy toward people who struggle with waswasa",8)],
+       objectives:[o("Fear during salah (prayer) down by half",14),o("Describes Allah's mercy toward people who struggle with waswasa (intrusive whispers)",8)],
        ivx:[0], tiip:"TIIP emotionally oriented work: false guilt vs real guilt, fear vs reverence. Spiritual: Asma' al-Husna; isti'adha once, then move on; moderate worship."}
     ],
     freq:"weekly", sessions:18,
-    done:["Worship back to a typical length and felt as closeness","A Muwasalah maintenance plan in place"]
+    done:["Worship back to a typical length and felt as closeness","A Muwasalah maintenance plan in place (a plan to keep the gains going after therapy)"]
   }
 };
 const FREQ = {weekly:"Weekly", biweekly:"Every other week", weekly8:"Weekly for 8 sessions, then every other week"};
@@ -868,19 +868,19 @@ function seed(){
       versions:[{v:1,date:"2026-08-12",who:"Yusuf Rahman",what:"Plan signed (from the Anxiety starter plan)"}]})};
   const mar = planFrom("depression",{status:"signed",version:1,starter:null,dx:["Z63.0"],phase:"mukashafah",strengths:[0,5,6],signedBy:"Yusuf Rahman, LCPC",signedOn:"2026-10-28",agree:{"Zainab":"agreed","Hamza":"agreed"}, agreeSig:{"Zainab":{v:1,at:"2026-10-28T20:05:00",how:"portal"},"Hamza":{v:1,at:"2026-10-29T07:41:00",how:"portal"}},
     versions:[{v:1,date:"2026-10-28",who:"Yusuf Rahman",what:"Plan signed"}], freq:"weekly", sessions:12,
-    done:["Both spouses rate the shared goals 7 or more","Conflicts repaired within a day on most occasions","A Muwasalah plan for hard seasons (in-laws, new baby, Ramadan)"]});
+    done:["Both spouses rate the shared goals 7 or more","Conflicts repaired within a day on most occasions","A Muwasalah plan (a plan to keep the gains going) for hard seasons (in-laws, new baby, Ramadan)"]});
   mar.tiip = blankTiip(); mar.tiip.doms = ["ihsas"];
   mar.tiip.checks.ihsas = ["Anger covering hurt or fear","Irritability or anger outbursts","Validation"]; mar.tiip.aim.ihsas = "Each spouse can name and share the softer feeling underneath";
   mar.tiip.checks.ijt = ["Family stress or conflict","Enmeshment or blurred boundaries"]; mar.tiip.aim.ijt = "Regular time together; agreed boundaries with family";
   mar.tiip.checks.ruh = ["Neglect of dhikr and Qur'an"]; mar.tiip.other.ruh = "Shared worship has stopped"; mar.tiip.aim.ruh = "Some shared worship each week";
   mar.problems = [
     {els:["ihsas","ijt"],title:"Arguments that escalate and don't get repaired",words:"Every small thing turns into a fight and we go days without talking.",clinical:"Escalating conflict cycle; failed repair attempts",goal:"We want to argue less and make up faster.",
-     objectives:[o("Both spouses name their part of the conflict cycle",4),o("Uses an agreed time-out and repair step after most arguments",8)],
+     objectives:[o("Both spouses name their part of the conflict cycle (the pattern their arguments usually follow)",4),o("Uses an agreed time-out (a short break to calm down) and repair step (coming back to make things right) after most arguments",8)],
      ivx:[0,7], tx:["Empathic reflection and evocative responding","Primary vs secondary emotion work","Boundaries with family"], tiip:"Work with both spouses; soften the secondary anger to reach the primary hurt. Draws on Emotionally focused and Gottman methods."},
     {els:["ruh"],title:"Faith as something shared again",words:"We used to pray together. Now we don't even talk about it.",clinical:"Loss of shared spiritual practice",goal:"We want our home to feel like it has barakah again.",
      objectives:[o("Prays together at least 3 times a week",6)], ivx:[0], tx:["Salah, tilawah and dhikr at a sustainable dose"], tiip:"At a dose both can sustain; shared du'a."}];
   mar.own = {
-    "Zainab":[{els:["ihsas"],title:"Feeling unheard",words:"I shut down instead of saying what hurts.",clinical:"Withdrawal under stress",goal:"I want to say what I need without it becoming a fight.",objectives:[o("Uses a soft start-up in at least 3 hard talks",6)],ivx:[0,7],tx:["Primary vs secondary emotion work"],tiip:""}],
+    "Zainab":[{els:["ihsas"],title:"Feeling unheard",words:"I shut down instead of saying what hurts.",clinical:"Withdrawal under stress",goal:"I want to say what I need without it becoming a fight.",objectives:[o("Uses a soft start-up (raising a problem gently, without blame) in at least 3 hard talks",6)],ivx:[0,7],tx:["Primary vs secondary emotion work"],tiip:""}],
     "Hamza":[{els:["ihsas","nafs"],title:"Anger that comes out fast",words:"I get loud before I know I'm angry.",clinical:"Low anger awareness; fast escalation",goal:"I want to catch my anger early.",objectives:[o("Notices early signs of anger and takes a break before raising his voice",6)],ivx:[0],tx:["Regulation through muhasabah and muraqabah"],tiip:""}]};
   P.rahman = {id:"rahman", name:"Zainab & Hamza R.", members:["Zainab","Hamza"], memberRole:{"Zainab":"wife","Hamza":"husband"}, payer:"Self-pay (package)", lang:"en", service:"marital", clin:"yusuf", sessions:5, first:"2026-10-14", next:"2026-11-26",
     concerns:"Frequent arguments; conflict with in-laws",
@@ -902,7 +902,7 @@ function seed(){
     core:{"Omar":[[1,19]]}, att:{attended:2,noShow:0,late:0}, alerts:[], reviews:[], ratings:{prev:[],now:[]}, plan:null};
   P.nadia = {id:"nadia", name:"Nadia M.", age:19, payer:"Medicaid (Illinois)", lang:"en", service:"individual", clin:"maryam", sessions:3, first:"2026-11-04", next:"2026-11-25",
     concerns:"Nightmares and feeling on edge after a car accident",
-    core:{"Nadia":[[1,26]]}, att:{attended:3,noShow:0,late:0}, alerts:[], reviews:[], ratings:{prev:[],now:[]},
+    core:{"Nadia":[[1,26]]}, att:{attended:3,noShow:0,late:0}, alerts:[{date:"2026-11-25",text:"PHQ-9 item 9 answered “Several days” at a check-in. Low alert: Maryam checks it at the next session."}], reviews:[], ratings:{prev:[],now:[]},
     plan:planFrom("trauma",{status:"cosign",strengths:[0,5,9],signedBy:"Maryam Qureshi, counseling intern",signedOn:"2026-11-23",
       versions:[{v:1,date:"2026-11-23",who:"Maryam Qureshi",what:"Signed (from the Trauma starter plan) and sent for co-sign"}]})};
   P.sumayyah = {id:"sumayyah", name:"Sumayyah A.", age:24, payer:"Blue Cross (commercial)", lang:"ur", service:"individual", clin:"maryam", sessions:4, first:"2026-10-29", next:"2026-11-26",
@@ -934,6 +934,7 @@ function stripScores(pl){
     if(!pr.objectives.length) pr.objectives = [o("")]; }));
   pl.done = (pl.done||[]).filter(d=>!SCORE_STEP.test(d));
 }
+const PLAIN_WORDS = {"Names the primary emotion under their low mood or anger, and the need beneath it (Inkishaf)": "Names the main feeling under their low mood or anger, and the need beneath it (Inkishaf: bringing it into the open)", "Identifies their 3 most frequent negative thoughts and the distortions in them, using thought records": "Identifies their 3 most frequent negative thoughts and the distortions in them (the ways those thoughts bend the truth), using thought records (a worksheet for writing a thought down and checking it)", "Uses RIDA or a thought record on their own at least 3 times a week": "Uses RIDA (Recognize, Identify, Decouple, Alternative: catching an upsetting thought and finding a truer way to see it) or a thought record on their own at least 3 times a week", "Does at least 3 planned, valued activities a week (one with family or community)": "Does at least 3 planned, valued activities a week (things that matter to them, one with family or community)", "Keeps the five daily prayers, or their chosen practice, at a sustainable dose on at least 5 days a week": "Keeps the five daily prayers, or their chosen practice, at a sustainable dose (an amount they can keep up) on at least 5 days a week", "Identifies their main worry thoughts and distortions, using a worry record": "Identifies their main worry thoughts and distortions (the ways those thoughts bend the truth), using a worry record (a daily note of what they worried about)", "Uses RIDA, worry postponement or problem solving on most days, shown in a weekly log": "Uses RIDA (catching an anxious thought and finding a truer way to see it), worry postponement (saving worries for a set worry time) or problem solving on most days, shown in a weekly log", "Builds an avoidance hierarchy and completes at least 5 steps": "Builds an avoidance hierarchy (a list of avoided situations, from easiest to hardest, to face one at a time) and completes at least 5 steps", "Reassurance seeking down by half, by self-report log": "Reassurance seeking (asking others again and again if things are okay) down by half, tracked in their own log", "Keeps a daily calming practice (dhikr, muraqabah or du'a) on at least 5 days a week": "Keeps a daily calming practice (dhikr: remembrance of Allah; muraqabah: quiet, mindful reflection; or du'a: personal prayer) on at least 5 days a week", "Uses at least 2 grounding practices when triggered": "Uses at least 2 grounding practices (ways to come back to the present, like slow breathing or naming what they see) when triggered (when something brings the memory back)", "Completes at least 10 steps of the exposure hierarchy": "Completes at least 10 steps of the exposure hierarchy (a list of feared situations, from easiest to hardest, faced one at a time without the ritual)", "Wudu in under 5 minutes; salah a typical length": "Wudu (ablution) in under 5 minutes; salah (prayer) a typical length", "Family agrees to a reassurance plan": "Family agrees to a reassurance plan (how they will kindly respond when asked again and again if something counts)", "Keeps a daily log of whispers, urges, compulsions and triggers for the first 2 weeks": "Keeps a daily log of whispers (waswasa), urges, compulsions (the repeated actions) and triggers (what sets them off) for the first 2 weeks", "Explains the difference between their own thoughts and waswasa, and the ruling to disregard waswasa": "Explains the difference between their own thoughts and waswasa (intrusive whispers), and the religious ruling to disregard waswasa", "Fear during salah down by half": "Fear during salah (prayer) down by half", "Describes Allah's mercy toward people who struggle with waswasa": "Describes Allah's mercy toward people who struggle with waswasa (intrusive whispers)", "Both spouses name their part of the conflict cycle": "Both spouses name their part of the conflict cycle (the pattern their arguments usually follow)", "Uses an agreed time-out and repair step after most arguments": "Uses an agreed time-out (a short break to calm down) and repair step (coming back to make things right) after most arguments", "Uses a soft start-up in at least 3 hard talks": "Uses a soft start-up (raising a problem gently, without blame) in at least 3 hard talks", "Emotions and thoughts in I'tidal": "Emotions and thoughts in I'tidal (healthy balance)", "A Muwasalah maintenance plan in place": "A Muwasalah maintenance plan in place (a plan to keep the gains going after therapy)", "Tawakkul in balance": "Tawakkul (trust in Allah) in balance", "Intrusions and nightmares manageable": "Intrusions (unwanted memories) and nightmares manageable", "A Muwasalah plan for future triggers": "A Muwasalah plan (a plan to keep the gains going) for future triggers", "A Muwasalah plan for hard seasons (in-laws, new baby, Ramadan)": "A Muwasalah plan (a plan to keep the gains going) for hard seasons (in-laws, new baby, Ramadan)"};
 function migrate(){
   Object.values(S.patients).forEach(p=>{ const a = p.aplan; if(a && !a.questions) p.aplan = {status:a.status||"draft", questions:[{q:a.question||"", tests:(a.tests||[]).slice(), due:a.due||""}]}; });
   const fresh = seed();
@@ -950,6 +951,11 @@ function migrate(){
   Object.values(S.patients).forEach(p=>{ const t = p.plan && p.plan.tiip; if(!t || Array.isArray(t.doms)) return;
     t.doms = t.dom ? [t.dom] : []; delete t.dom;
     if(p.plan.starter==="depression" && t.doms.length===1 && t.doms[0]==="ihsas") t.doms.push("aql"); });
+  /* Dec 1: plain words added to the clinician's wording (Dr. Muheeb's suggestion, accepted by Dr. Fahad) */
+  Object.values(S.patients).forEach(p=>{ const pl = p.plan; if(!pl) return;
+    [pl.problems, ...Object.values(pl.own||{})].forEach(list=>(list||[]).forEach(pr=>(pr.objectives||[]).forEach(ob=>{ if(PLAIN_WORDS[ob.text]) ob.text = PLAIN_WORDS[ob.text]; })));
+    pl.done = (pl.done||[]).map(d=>PLAIN_WORDS[d]||d); });
+  if(!S.dec1){ S.dec1 = true; const n = S.patients.nadia; if(n && !(n.alerts||[]).length) n.alerts = [{date:"2026-11-25",text:"PHQ-9 item 9 answered “Several days” at a check-in. Low alert: Maryam checks it at the next session."}]; }
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
@@ -1203,7 +1209,7 @@ function viewCaseload(){
     <div class="tile ${cnt.cos?"info":""}"><b class="num">${cnt.cos}</b><span>Awaiting co-sign</span></div>
     <div class="tile ${cnt.talk?"warn":""}"><b class="num">${cnt.talk}</b><span>Patients asking to talk</span></div>
   </div>
-  ${spec(`<b>Flags (KCEDT-110 §2, §5).</b> Plan due: started in the Intake Note, signed by end of session 3; overdue shows here but <b>never blocks a session</b>. Review due: every 12 sessions or 90 days from the last review (or plan signing), whichever comes first. Not on track: CORE-10 up 6+ from the first score, or 12 sessions with no fall. Interns' flags also show on the supervisor dashboard.`)}
+  ${spec(`<b>Flags (KCEDT-110 §2, §5).</b> Plan due: started in the Intake Note, signed by end of session 3; overdue shows here but <b>never blocks a session</b>. Review due: every 12 sessions or 90 days from the last review (or plan signing), whichever comes first. Not on track: CORE-10 up 6+ from the first score, or 12 sessions with no fall. Interns' flags also show on the supervisor dashboard. <b>Medicare and interns:</b> caught at booking (smart scheduling), before the first session; the flag here stays only as a backstop (Dr. Muheeb's suggestion, accepted by Dr. Fahad, Dec 1).`)}
   <div class="card"><div class="tbl-wrap"><table class="tbl">
     <thead><tr><th>Patient</th><th>Sessions</th><th>CORE-10 (first → latest)</th><th>Plan status</th><th></th></tr></thead>
     <tbody>${list.map(p=>{ const a = nextAction(p); return `
@@ -1225,6 +1231,9 @@ function viewSupervisor(){
     if(p.plan && p.plan.status==="cosign") queue.push({p, kind:"Treatment plan", date:p.plan.signedOn, act:"plan"});
     p.reviews.filter(r=>r.status==="cosign").forEach(r=>queue.push({p, kind:`Plan review ${r.n}`, date:r.date, act:"review", rn:r.n}));
   });
+  const safetyRows = ps.flatMap(p=>[
+    ...(riskHigh(p) ? [{p, t:`Risk ${p.risk.level}, assessed ${fmt(p.risk.date)}${p.risk.by ? ` by ${p.risk.by}` : ""}${needsSafety(p) ? ". No safety goal in the plan yet." : ""}`}] : []),
+    ...(p.alerts||[]).map(a=>({p, t:`Safety alert ${fmt(a.date)}. ${a.text}`}))]);
   const busDue = d => { let x = new Date(d+"T12:00:00"), n=0; while(n<3){ x.setDate(x.getDate()+1); if(x.getDay()%6) n++; } return x.toISOString().slice(0,10); };
   return `
   <div class="view-h"><div><div class="eyebrow">Supervisor dashboard</div><h1>Dr. Bilal Ahmed</h1><div class="sub">Supervising Maryam Qureshi, counseling intern</div></div></div>
@@ -1243,6 +1252,10 @@ function viewSupervisor(){
       ${spec(`"Not on track" and overdue plans for interns show here as well as on the intern's own home (KCEDT-110 §5).`)}
     </div></div>
   </div>
+  <div class="card" style="margin-top:18px"><div class="sec"><div class="sec-h"><h2>Safety alerts</h2><span class="pill ${safetyRows.length?"crit":"ok"}">${safetyRows.length}</span></div>
+    ${safetyRows.length ? safetyRows.map(r=>`<div class="rv-obj"><p><b>${esc(r.p.name)}</b><small>${esc(r.t)}</small></p><span><button class="btn sm" type="button" data-act="open" data-id="${r.p.id}" data-go="plan">Open</button></span></div>`).join("") : `<p class="muted">No safety alerts for Maryam's patients.</p>`}
+    ${spec(`Every safety alert (KCEDT-60) and every Moderate or High risk level for the supervisee's patients shows here as soon as it comes in, so the supervisor can follow up with the intern (Dr. Muheeb's suggestion, accepted by Dr. Fahad, Dec 1).`)}
+  </div></div>
   <div style="margin-top:18px">${viewCaseload()}</div>`;
 }
 </script>
@@ -1669,15 +1682,16 @@ function rvDraft(p){
 }
 function allObjectives(p){
   const out = []; const pl = p.plan;
-  pl.problems.forEach((pr,i)=>pr.objectives.forEach((ob,j)=>out.push({key:`s.${i}.${j}`, who:p.members?"Shared":"", pr, ob, pi:i, oj:j})));
+  pl.problems.forEach((pr,i)=>{ if(pr.newAtReview) return; pr.objectives.forEach((ob,j)=>out.push({key:`s.${i}.${j}`, who:p.members?"Shared":"", pr, ob, pi:i, oj:j})); });
   Object.entries(pl.own||{}).forEach(([m,list])=>list.forEach((pr,i)=>pr.objectives.forEach((ob,j)=>out.push({key:`${m}.${i}.${j}`, who:`${m}'s own`, pr, ob, pi:i, oj:j}))));
   return out;
 }
+const safetyNeeded = (p, d) => d.risk==="reported" && ["moderate","high"].includes(d.riskLevel) && !!p.plan && !planHasSafety(p.plan);
 function reviewChecks(p, d){
   const objs = allObjectives(p), rated = objs.filter(x=>d.obj[x.key]).length, trated = ELEMENTS.filter(e=>d.tiip[e.k]).length;
   return [
     [["CORE-10", d.seen], ["The patient's goal ratings", d.seen], ["Attendance and safety alerts", d.seen]],
-    [["Safety re-checked", d.risk==="none" || (d.risk==="reported" && !!d.riskLevel)], [`Each step rated (${rated} of ${objs.length})`, rated===objs.length], [`Each area rated (${trated} of 5)`, trated===5]],
+    [["Safety re-checked", d.risk==="none" || (d.risk==="reported" && !!d.riskLevel)], [`Each step rated (${rated} of ${objs.length})`, rated===objs.length], [`Each area rated (${trated} of 5)`, trated===5], ...(d.risk==="reported" && ["moderate","high"].includes(d.riskLevel) ? [["Safety goal in the plan", planHasSafety(p.plan)]] : [])],
     [["Phase of change", !!d.phase], ["Frequency and continuing", !!d.cont], ["Continue, change or discharge", !!d.dec], ...(needWhy(p, d) ? [["Why more treatment is needed", !!(d.why||"").trim()]] : [])]
   ];
 }
@@ -1720,8 +1734,9 @@ function rvRate(p, pl, d){
       <p class="small" style="margin:0 0 8px">Any thoughts of hurting themselves or someone else since the last review?</p>
       ${seg("rvrisk","risk",d.risk,[["none","None reported"],["reported","Yes"]])}
       ${d.risk==="reported" ? `<div style="margin-top:10px"><span class="small" style="font-weight:600">Risk level after the Columbia screener</span> ${seg("rvrisklvl","lvl",d.riskLevel,[["low","Low"],["moderate","Moderate"],["high","High"]])}
-        ${["moderate","high"].includes(d.riskLevel) && !planHasSafety(pl) ? `<div class="flag crit" style="margin-top:8px"><b>A safety goal will be needed.</b> After signing, add one in the plan (step 3).</div>`:""}</div>` : ""}
-      ${spec("Risk is re-checked at every review (Joint Commission NPSG 15.01.01). “Yes” opens the Columbia screener and risk assessment (KCEDT-35 §7); the level recorded here becomes the patient's current risk level, and Moderate or High requires a safety goal in the plan.")}</section>
+        ${pl.problems.some(pr=>pr.newAtReview) ? `<div class="flag ok" style="margin-top:8px"><b>Safety goal added to the plan.</b> Its steps are rated from the next review.</div>`:""}
+        ${["moderate","high"].includes(d.riskLevel) && !planHasSafety(pl) ? `<div class="flag crit" style="margin-top:8px"><b>A safety goal is needed before this review can be signed.</b> <button class="btn sm" type="button" data-act="rvaddsafety">Add the safety goal now</button><br><span class="small">It goes into the plan as a new version, which you sign right after this review.</span></div>`:""}</div>` : ""}
+      ${spec("Risk is re-checked at every review (Joint Commission NPSG 15.01.01). “Yes” opens the Columbia screener and risk assessment (KCEDT-35 §7); the level recorded here becomes the patient's current risk level, and Moderate or High requires a safety goal in the plan. The review can't be signed until the plan has one (Dr. Muheeb's suggestion, accepted by Dr. Fahad, Dec 1).")}</section>
     <section class="sec"><div class="sec-h"><h3>Each step</h3></div>
       ${allObjectives(p).map(x=>`<div class="rv-obj"><p>${x.who?`<span class="eyebrow">${esc(x.who)}</span> `:""}${esc(x.ob.text||"(no text)")}<small>Goal ${x.pi+1}: “${esc(x.pr.goal)}”</small></p>
         ${seg("rvobj",x.key,d.obj[x.key],[["met","Met"],["prog","Progressing"],["none","No progress"],["drop","Dropped"]])}</div>`).join("")}</section>
@@ -1781,7 +1796,8 @@ function viewPortal(){
     <div class="stack" style="gap:14px;align-items:stretch">
       <div class="card pad"><label class="fld"><span>Show the portal for</span><select class="inp" id="pWho" data-act="pwho">${people.map(x=>`<option value="${x.id}|${esc(x.m)}" ${x.id===p.id&&x.m===m?"selected":""}>${esc(x.label)}</option>`).join("")}</select></label>
         <p class="small muted" style="margin:10px 0 0">Answers here flow back to the clinician: try “I'd like to talk about this”, then open the caseload.</p></div>
-      ${spec("<b>My plan:</b> problems, goals, objectives and how often they'll meet, in plain words. The patient taps “I agree” or “I'd like to talk about this”. Diagnosis shows only if the clinician turned it on. This keeps the goals the patient's own, which end-of-therapy feedback item 5 asks about (KCEDT-103).")}
+      ${spec("<b>My plan:</b> problems, goals, objectives and how often they'll meet, in plain words. The patient taps “I agree” or “I'd like to talk about this”. Diagnosis shows by default (Cures Act, changed Nov 28); the clinician can hide it for one patient with a recorded reason (plan step 1). This keeps the goals the patient's own, which end-of-therapy feedback item 5 asks about (KCEDT-103).")}
+      ${spec("<b>Crisis help:</b> when the patient's risk is Moderate or High, every portal page shows 988 and 911, and a link to their safety plan. In marital and family plans, the safety plan stays private to the person it belongs to, so only 988 and 911 show (Dr. Muheeb's suggestion, accepted by Dr. Fahad, Dec 1).")}
       ${spec("<b>Marital:</b> each spouse agrees to the shared goals; their own goals are seen only by them and the therapist. <b>Family:</b> each adult and each child 12–17 agrees to the shared goals; a child under 12's goals are also shown to the parent.")}
       ${spec("<b>Language and accessibility (Section 1557, which applies once Khalil Center takes Medicaid):</b> the patient's preferred language is on their record and the portal opens in it; translated plans are checked by staff; a notice of free language help and interpreters is shown. Screens meet WCAG 2.1 AA (screen readers, keyboard use, contrast, text that can be enlarged).")}
       ${spec("<b>Rate my goals:</b> new portal screen (Umar UI Board). Before each review, the patient rates each goal 0–10. <b>What changed:</b> after a signed review the patient sees a summary; no response needed.")}
@@ -1790,9 +1806,14 @@ function viewPortal(){
       <div class="ph-bar"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><small>Khalil Care</small>
         <select id="pLang" class="sel" style="font-size:12px;padding:2px 6px" aria-label="Language">${LANGS.map(([c,n])=>`<option value="${c}" ${portalLang(p,m)===c?"selected":""}>${n}</option>`).join("")}</select></div><div style="font-weight:600">Assalamu alaikum, ${esc(m)}</div>
         <div class="ph-tabs">${[["plan","My plan"],["rate","Rate my goals"],["changes","What changed"]].map(([k,l])=>`<button type="button" data-act="ptab" data-v="${k}" aria-pressed="${S.portalTab===k}">${l}</button>`).join("")}</div></div>
-      <div class="body">${portalLang(p,m)!=="en" ? `<div class="pcard" style="border-color:var(--brand)"><div class="eyebrow" style="color:var(--brand)">${esc(langName(portalLang(p,m)))}</div><p class="small" style="margin:4px 0 0">The plan shows here in ${esc(langName(portalLang(p,m)))}. Staff check every translated plan before the patient sees it.</p></div>` : ""}${S.portalTab==="plan" ? portalPlan(p,m) : S.portalTab==="rate" ? portalRate(p,m) : portalChanges(p)}</div>
+      <div class="body">${riskHigh(p) ? crisisCard(p) : ""}${portalLang(p,m)!=="en" ? `<div class="pcard" style="border-color:var(--brand)"><div class="eyebrow" style="color:var(--brand)">${esc(langName(portalLang(p,m)))}</div><p class="small" style="margin:4px 0 0">The plan shows here in ${esc(langName(portalLang(p,m)))}. Staff check every translated plan before the patient sees it.</p></div>` : ""}${S.portalTab==="plan" ? portalPlan(p,m) : S.portalTab==="rate" ? portalRate(p,m) : portalChanges(p)}</div>
     </div></div>
   </div>`;
+}
+function crisisCard(p){
+  return `<div class="pcard" style="border-color:var(--crit)"><h3>Help is here any time</h3>
+    <p class="small" style="margin:0">If you are thinking of hurting yourself, or you are in crisis, call or text <b>988</b> (Suicide and Crisis Lifeline), day or night. In an emergency, call <b>911</b>.</p>
+    ${p.members ? "" : `<div class="pbtns" style="margin-top:8px"><button class="btn" type="button" data-act="psafety">Open my safety plan</button></div>`}</div>`;
 }
 function plainGoals(list){
   return list.map((pr,i)=>`<div class="pcard"><div class="eyebrow">Goal ${i+1}</div><h3>“${esc(pr.goal || "Your therapist is writing this goal with you")}”</h3>
@@ -1894,11 +1915,12 @@ function signPlan(){
 function signReview(){
   const p = cur(), d = rvDraft(p), objs = allObjectives(p), who = me();
   const missing = objs.filter(x=>!d.obj[x.key]).length, tmiss = ELEMENTS.filter(e=>!d.tiip[e.k]).length;
-  const riskMissing = !(d.risk==="none" || (d.risk==="reported" && d.riskLevel)), whyMissing = needWhy(p, d) && !(d.why||"").trim();
-  if(missing || tmiss || !d.cont || !d.dec || riskMissing || whyMissing){ modal({title:"Finish the review first", body:`<ul>${missing?`<li>${missing} step${missing>1?"s":""} still need a rating (step 2)</li>`:""}${tmiss?`<li>${tmiss} area${tmiss>1?"s":""} still need a rating (step 2)</li>`:""}${!d.cont?"<li>Frequency and continuing (step 3)</li>":""}${!d.dec?"<li>Continue, change or discharge (step 3)</li>":""}${riskMissing?"<li>Safety re-check (step 2)</li>":""}${whyMissing?"<li>Why more treatment is needed (step 3)</li>":""}</ul>`, ok:"Got it", cancel:"Close"}); return; }
+  const riskMissing = !(d.risk==="none" || (d.risk==="reported" && d.riskLevel)), whyMissing = needWhy(p, d) && !(d.why||"").trim(), safetyMissing = safetyNeeded(p, d);
+  if(missing || tmiss || !d.cont || !d.dec || riskMissing || whyMissing || safetyMissing){ modal({title:"Finish the review first", body:`<ul>${missing?`<li>${missing} step${missing>1?"s":""} still need a rating (step 2)</li>`:""}${tmiss?`<li>${tmiss} area${tmiss>1?"s":""} still need a rating (step 2)</li>`:""}${!d.cont?"<li>Frequency and continuing (step 3)</li>":""}${!d.dec?"<li>Continue, change or discharge (step 3)</li>":""}${riskMissing?"<li>Safety re-check (step 2)</li>":""}${whyMissing?"<li>Why more treatment is needed (step 3)</li>":""}${safetyMissing?"<li>A safety goal in the plan, because risk is Moderate or High (step 2)</li>":""}</ul>`, ok:"Got it", cancel:"Close"}); return; }
   const r = reviewInfo(p);
   const rv = Object.assign(clone(d), {n:r.n, date:TODAY, atSession:p.sessions, by:who.short, status: who.intern ? "cosign" : "signed"});
   p.reviews.push(rv);
+  p.plan.problems.forEach(pr=>delete pr.newAtReview);
   p.plan.phase = d.phase;
   p.risk = d.risk==="reported" ? {level:d.riskLevel, date:TODAY, by:who.short} : {level:"none", date:TODAY, by:who.short};
   if(d.cont==="new") p.plan.freq = toFreq(d.newFreq);
@@ -1906,7 +1928,7 @@ function signReview(){
   p.att = {attended:0, noShow:0, late:0}; p.alerts = [];
   delete S.draftReview[p.id];
   S.rstep = 1;
-  if(d.dec==="change"){ p.plan.dirty = true; S.pstep = 3; toast(`Review ${rv.n} signed. Make your changes, then sign version ${p.plan.version+1}.`); go("plan"); return; }
+  if(d.dec==="change" || p.plan.dirty){ p.plan.dirty = true; S.pstep = 3; toast(d.dec==="change" ? `Review ${rv.n} signed. Make your changes, then sign version ${p.plan.version+1}.` : `Review ${rv.n} signed. Now sign version ${p.plan.version+1} of the plan, with the new safety goal.`); go("plan"); return; }
   S.portalWho = p.id; S.portalMember = p.members ? agreers(p)[0] : firstName(p); S.portalTab = "changes";
   render();
   if(who.intern){ toast(`Review ${rv.n} signed and sent for co-sign.`); return; }
@@ -2000,6 +2022,14 @@ document.addEventListener("click", e=>{
       t.versions.push({v:t.version, date:TODAY, who:m, what:"Agreed to the plan in the portal"});
       toast("Thank you. Your therapist can see that you agreed."); break; }
     case "ptalk": S.talkOpen = true; break;
+    case "psafety": { const t = S.patients[S.portalWho];
+      modal({title:"My safety plan", body:`<p class="small muted" style="margin-top:0">Made with ${esc(CLIN[t.clin].short)}${t.risk && t.risk.date ? ` on ${fmt(t.risk.date)}` : ""}. Your therapist goes over it with you whenever things change.</p>
+        <ol class="small"><li><b>My warning signs:</b> the thoughts, feelings and situations that tell me a hard time is starting</li>
+        <li><b>Things I can do on my own</b> to calm down</li><li><b>People and places</b> that take my mind off things</li>
+        <li><b>People I can ask for help</b></li><li><b>Professionals I can call:</b> my therapist at Khalil Center; call or text 988 any time; in an emergency, 911</li>
+        <li><b>Making my space safe:</b> what I will put away or give to someone I trust</li></ol>
+        <p class="small muted" style="margin-bottom:0">Mockup: the plan itself is written with the therapist in the risk assessment (KCEDT-35 §7). This shows where the patient finds it.</p>`, ok:"Close", cancel:"Back"});
+      return; }
     case "ptalkcancel": S.talkOpen = false; break;
     case "ptalksend": { const t = S.patients[S.portalWho].plan; t.agree[S.portalMember] = "talk"; t.agreeNote = t.agreeNote || {}; t.agreeNote[S.portalMember] = $("#talkNote").value.trim(); S.talkOpen = false; toast("Sent. Your therapist will go over it with you."); break; }
     case "preset": { const t = S.patients[S.portalWho].plan; t.agree[S.portalMember] = "pending"; if(t.agreeSig) delete t.agreeSig[S.portalMember]; break; }
@@ -2020,6 +2050,8 @@ document.addEventListener("click", e=>{
       onOk:()=>{ pl.agree[v] = "session"; pl.agreeSig = pl.agreeSig || {}; pl.agreeSig[v] = {v:pl.version, at:nowStamp(), how:"session", reason:document.querySelector('input[name="agr"]:checked').value, note:$("#agrNote").value.trim(), by:me().short};
         pl.versions.push({v:pl.version, date:TODAY, who:me().short, what:`${v}: ${pl.agreeSig[v].reason.toLowerCase()}`}); save(); render(); toast("Recorded."); }});
       return;
+    case "rvaddsafety": { const d = rvDraft(p); const g = safetyGoal(Object.assign({}, p, {risk:{level:d.riskLevel, date:TODAY}})); g.newAtReview = true; pl.problems.unshift(g);
+      const moved = {}; Object.entries(d.obj).forEach(([k,val])=>{ const m = k.match(/^s\.(\d+)\.(\d+)$/); moved[m ? `s.${+m[1]+1}.${m[2]}` : k] = val; }); d.obj = moved; touch(); toast("Safety goal added to the plan. Sign this review, then the plan's new version."); break; }
     case "addsafety": { pl.problems.unshift(safetyGoal(p)); S.openGoal = `${S.sel}:problems.0`; touch(); toast("Safety goal added. Check it fits, then sign."); break; }
     case "pratesave": { const t = S.patients[S.portalWho]; t.ratings.now = t.plan.problems.map((_,i)=>+($("#rate"+i)||{value:5}).value); toast("Ratings sent. Your therapist will see them at your review."); break; }
     case "tsess": case "tnoshow": case "tscore": {
