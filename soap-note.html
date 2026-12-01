@@ -1,0 +1,1623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Khalil Care Session Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky app bar; session header; two columns (write on the left, the note as it will be saved on the right); sticky sign dock at the bottom.
+   Tokens follow the KCEDT-110 Treatment Plan Mockup so both screens read as one product. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --sunk:#f5f7fa; --ink:#18222e; --muted:#566273; --faint:#8592a1;
+  --line:#dce2ea; --line-soft:#e8edf3;
+  --brand:#2e4f72; --brand-ink:#203c58; --brand-soft:#e3ebf4; --on-brand:#ffffff;
+  --accent:#8a3a4b; --accent-soft:#f4e7ea;
+  --portal:#21706f; --portal-soft:#ddefee;
+  --ok:#2c7459; --ok-soft:#e0efe8; --warn:#9a6411; --warn-soft:#fbefd8; --crit:#b23a3a; --crit-soft:#f8e2df;
+  --spec:#5d4596; --spec-soft:#eee8f8;
+  --aql:#3a6ea5; --nafs:#a8742a; --ruh:#2f8170; --ihsas:#b0506a; --ijt:#6a5c9c;
+  --paper:#fdfdfb; --paper-line:#e6e3dc;
+  --display:"Spectral", Georgia, "Times New Roman", serif;
+  --body:"Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --shadow:0 1px 2px rgba(21,38,60,.06), 0 8px 24px -16px rgba(21,38,60,.28);
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10151c; --surface:#18202b; --sunk:#141b24; --ink:#e7ecf2; --muted:#a2aebc; --faint:#76828f;
+  --line:#2a3542; --line-soft:#212b37;
+  --brand:#7fa9d4; --brand-ink:#9bbde0; --brand-soft:#1d2b3b; --on-brand:#0e141b;
+  --accent:#d68a9c; --accent-soft:#2c1f25;
+  --portal:#6cc3c1; --portal-soft:#16292a;
+  --ok:#6fbb9c; --ok-soft:#182923; --warn:#e0a94f; --warn-soft:#2d2415; --crit:#ec8a80; --crit-soft:#33201e;
+  --spec:#b9a3ec; --spec-soft:#252036;
+  --aql:#82aedd; --nafs:#d8a65e; --ruh:#6cc0ab; --ihsas:#e08aa0; --ijt:#a89ae0;
+  --paper:#1b232e; --paper-line:#2c3744;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -18px rgba(0,0,0,.7);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#10151c; --surface:#18202b; --sunk:#141b24; --ink:#e7ecf2; --muted:#a2aebc; --faint:#76828f;
+  --line:#2a3542; --line-soft:#212b37;
+  --brand:#7fa9d4; --brand-ink:#9bbde0; --brand-soft:#1d2b3b; --on-brand:#0e141b;
+  --accent:#d68a9c; --accent-soft:#2c1f25;
+  --portal:#6cc3c1; --portal-soft:#16292a;
+  --ok:#6fbb9c; --ok-soft:#182923; --warn:#e0a94f; --warn-soft:#2d2415; --crit:#ec8a80; --crit-soft:#33201e;
+  --spec:#b9a3ec; --spec-soft:#252036;
+  --aql:#82aedd; --nafs:#d8a65e; --ruh:#6cc0ab; --ihsas:#e08aa0; --ijt:#a89ae0;
+  --paper:#1b232e; --paper-line:#2c3744;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -18px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); background:var(--surface); z-index:60; }
+button,input,select,textarea{ font:inherit; color:inherit; }
+:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+h1,h2,h3{ font-family:var(--display); font-weight:600; letter-spacing:-.01em; line-height:1.2; text-wrap:balance; margin:0; }
+h1{ font-size:26px; } h2{ font-size:21px; } h3{ font-size:16px; }
+p{ margin:0; }
+.num{ font-variant-numeric:tabular-nums; }
+.wrap{ max-width:1320px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); }
+.muted{ color:var(--muted); } .small{ font-size:13px; } .faint{ color:var(--faint); }
+.eyebrow{ font-size:11.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--faint); }
+@media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+
+/* app bar */
+.bar{ position:sticky; top:env(safe-area-inset-top,0px); z-index:50; background:var(--surface); border-bottom:1px solid var(--line); }
+.bar .wrap{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; padding-block:10px; }
+.brand{ display:flex; align-items:center; gap:10px; margin-right:auto; }
+.brand svg{ width:26px; height:26px; color:var(--brand); flex:none; }
+.brand b{ display:block; font-size:15px; }
+.brand small{ display:block; font-size:11.5px; color:var(--faint); letter-spacing:.05em; text-transform:uppercase; }
+.ctrls{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0; }
+.ctrls label{ font-size:12px; color:var(--muted); }
+.sel{ border:1px solid var(--line); background:var(--sunk); border-radius:8px; padding:6px 8px; font-size:13.5px; max-width:100%; min-width:0; }
+.switch{ display:inline-flex; align-items:center; gap:7px; cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+.switch input{ appearance:none; width:32px; height:18px; border-radius:99px; background:var(--line); position:relative; cursor:pointer; transition:background .15s; margin:0; }
+.switch input::after{ content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--surface); transition:transform .15s; }
+.switch input:checked{ background:var(--spec); } .switch input:checked::after{ transform:translateX(14px); }
+nav.tabs{ border-top:1px solid var(--line-soft); }
+nav.tabs .wrap{ display:flex; flex-wrap:nowrap; gap:2px; padding-block:0; overflow-x:auto; }
+nav.tabs a{ padding:10px 14px; font-size:14px; font-weight:500; color:var(--muted); text-decoration:none; border-bottom:2px solid transparent; white-space:nowrap; }
+nav.tabs a:hover{ color:var(--ink); }
+nav.tabs a[aria-current="page"]{ color:var(--brand-ink); border-bottom-color:var(--brand); }
+@media (max-width:700px){ .bar{ position:static; } }
+.demo-note{ font-size:12.5px; color:var(--muted); padding-block:8px; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+.demo-note b{ color:var(--accent); font-weight:600; }
+.linkbtn{ background:none; border:none; padding:0; color:var(--brand); text-decoration:underline; cursor:pointer; font-size:inherit; }
+main{ padding-block:4px 120px; }
+
+/* surfaces + controls */
+.card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); }
+.btn{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:8px; padding:7px 13px; font-size:14px; font-weight:500; cursor:pointer; white-space:nowrap; }
+.btn:hover{ border-color:var(--faint); }
+.btn.primary{ background:var(--brand); border-color:var(--brand); color:var(--on-brand); }
+.btn.primary:hover{ background:var(--brand-ink); }
+.btn.ghost{ background:transparent; border-color:transparent; color:var(--brand); padding-inline:8px; }
+.btn.sm{ padding:4px 10px; font-size:13px; }
+.btn.write{ background:var(--brand-soft); border-color:transparent; color:var(--brand-ink); font-weight:600; }
+.btn.write:hover{ border-color:var(--brand); }
+.btn svg{ width:15px; height:15px; flex:none; }
+.pill{ display:inline-flex; align-items:center; gap:5px; padding:2px 9px; border-radius:99px; font-size:12px; font-weight:600; white-space:nowrap; background:var(--sunk); color:var(--muted); border:1px solid var(--line-soft); }
+.pill::before{ content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.pill.ok{ background:var(--ok-soft); color:var(--ok); border-color:transparent; }
+.pill.warn{ background:var(--warn-soft); color:var(--warn); border-color:transparent; }
+.pill.crit{ background:var(--crit-soft); color:var(--crit); border-color:transparent; }
+.pill.info{ background:var(--brand-soft); color:var(--brand-ink); border-color:transparent; }
+.pill.plain::before{ display:none; }
+.inp, textarea.inp{ width:100%; border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:8px 10px; font-size:14px; line-height:1.45; min-width:0; }
+textarea.inp{ resize:vertical; }
+.inp:focus{ border-color:var(--brand); outline:none; box-shadow:0 0 0 3px var(--brand-soft); }
+.inp.sm{ padding:5px 8px; font-size:13px; }
+.req{ color:var(--crit); font-weight:700; }
+
+/* where each value comes from */
+.src{ display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; padding:1px 8px 1px 6px; border-radius:6px; white-space:nowrap; vertical-align:middle; }
+.src::before{ content:""; width:7px; height:7px; border-radius:2px; background:currentColor; }
+.src.last{ color:var(--brand-ink); background:var(--brand-soft); }
+.src.plan{ color:var(--accent); background:var(--accent-soft); }
+.src.portal{ color:var(--portal); background:var(--portal-soft); }
+.src.appt{ color:var(--muted); background:var(--sunk); border:1px solid var(--line-soft); }
+.legend{ display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; font-size:12px; color:var(--muted); }
+
+/* TIIP area tags */
+.ar{ display:inline-block; font-size:11px; font-weight:700; letter-spacing:.02em; padding:0 6px; border-radius:5px; border:1px solid currentColor; line-height:16px; white-space:nowrap; }
+.ar-aql{ color:var(--aql); } .ar-nafs{ color:var(--nafs); } .ar-ruh{ color:var(--ruh); } .ar-ihsas{ color:var(--ihsas); } .ar-ijt{ color:var(--ijt); }
+
+/* build notes for Americloud */
+.spec{ display:none; border:1px dashed var(--spec); background:var(--spec-soft); color:var(--ink); border-radius:8px; padding:8px 11px; font-size:12.5px; line-height:1.45; margin:10px 0 0; }
+.spec::before{ content:"Build note"; display:block; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--spec); margin-bottom:2px; }
+.spec b{ font-weight:600; }
+body.show-spec .spec{ display:block; }
+
+/* session header */
+.sess{ padding:16px 20px; display:grid; gap:14px; margin-top:6px; }
+.sess-top{ display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+.sess-top .who{ margin-right:auto; min-width:0; }
+.sess-top .who p{ color:var(--muted); font-size:13.5px; margin-top:2px; }
+.facts{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 22px; margin:0; }
+.facts > div{ min-width:0; border-top:1px solid var(--line-soft); padding-top:8px; }
+.facts dt{ font-size:12px; font-weight:600; color:var(--muted); display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.facts dd{ margin:3px 0 0; font-size:14px; }
+.facts dd small{ color:var(--muted); font-size:12.5px; }
+.sess-more > summary{ flex-wrap:nowrap; align-items:flex-start; }
+.sess-more > summary::before{ display:none; }
+.sess-line{ display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; min-width:0; flex:1; }
+.sess-line i{ font-style:normal; color:var(--faint); }
+.sess-more > .fold-b{ display:grid; gap:12px; }
+.timefld{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.timefld input{ width:auto; }
+@media (max-width:900px){ .facts{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px){ .facts{ grid-template-columns:minmax(0,1fr); } }
+.chk{ display:inline-flex; gap:7px; align-items:center; font-size:13.5px; cursor:pointer; }
+.chk input{ width:16px; height:16px; accent-color:var(--brand); margin:0; flex:none; }
+
+/* layout */
+.layout{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,380px); gap:18px; margin-top:16px; align-items:start; }
+.compose{ display:flex; flex-direction:column; gap:16px; min-width:0; }
+.side{ position:sticky; top:calc(env(safe-area-inset-top,0px) + 112px); min-width:0; }
+@media (max-width:1100px){ .layout{ grid-template-columns:minmax(0,1fr); } .side{ position:static; } }
+
+/* SOAP sections */
+.sx{ scroll-margin-top:120px; }
+.sx > summary{ list-style:none; cursor:pointer; border-radius:var(--r); }
+.sx > summary::-webkit-details-marker{ display:none; }
+.sx > summary:focus-visible{ outline:2px solid var(--brand); outline-offset:-2px; }
+.sx-h{ display:flex; gap:14px; align-items:center; padding:14px 20px; }
+.sx-t{ display:grid; gap:3px; min-width:0; flex:1; }
+.sx-t .sum{ font-size:13px; color:var(--muted); }
+.sx[open] .sx-t .sum{ display:none; }
+.sx-h .st{ flex:none; }
+.chev{ width:18px; height:18px; flex:none; color:var(--muted); transition:transform .15s; }
+.sx[open] > summary .chev{ transform:rotate(180deg); }
+.sx > summary:hover .chev{ color:var(--brand); }
+.sx-b > .blk:first-child{ border-top:none; padding-top:2px; }
+.sx-next{ display:flex; justify-content:flex-end; padding:12px 20px 16px; border-top:1px solid var(--line-soft); }
+@media (max-width:560px){
+  .sx-h{ gap:10px; padding:12px 14px; }
+  .sx-h h2 small{ display:none; }
+  .sx-h .ltr{ width:36px; height:36px; font-size:21px; }
+  .sess-line{ display:grid; gap:2px; }
+  .sess-line i{ display:none; }
+}
+.sr{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+/* guided steps */
+.typerow{ display:flex; gap:6px 10px; align-items:center; flex-wrap:wrap; font-size:13px; color:var(--muted); }
+.stepbar{ padding:12px 16px; display:grid; gap:10px; scroll-margin-top:120px; }
+.sb-top{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.sb-prog{ flex:1; min-width:120px; height:6px; border-radius:99px; background:var(--line-soft); overflow:hidden; }
+.sb-prog i{ display:block; height:100%; background:var(--brand); border-radius:99px; transition:width .2s; }
+.switch.small{ font-size:12.5px; }
+.sb-steps{ list-style:none; margin:0; padding:0; display:flex; gap:6px; flex-wrap:wrap; }
+.sb{ display:flex; gap:7px; align-items:center; border:1px solid var(--line); background:var(--surface); border-radius:99px; padding:3px 11px 3px 3px; font-size:13px; cursor:pointer; color:var(--muted); }
+.sb .num{ width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:11.5px; font-weight:700; background:var(--sunk); color:var(--muted); }
+.sb .lab small{ margin-left:5px; font-family:var(--display); font-weight:600; color:var(--faint); }
+.sb.done .num{ background:var(--ok-soft); color:var(--ok); }
+.sb.on{ border-color:var(--brand); color:var(--brand-ink); background:var(--brand-soft); font-weight:600; }
+.sb.on .num{ background:var(--brand); color:var(--on-brand); }
+.step{ scroll-margin-top:120px; }
+.step-h{ display:flex; gap:14px; align-items:center; padding:18px 22px 4px; }
+.soapl{ width:40px; height:40px; flex:none; border-radius:10px; display:grid; place-items:center; font-family:var(--display); font-size:22px; font-weight:600; color:var(--brand-ink); background:var(--brand-soft); }
+.soapl.rv{ background:var(--ok-soft); color:var(--ok); font-family:var(--body); font-size:18px; }
+.step-h h2{ font-size:22px; }
+.stepq{ font-family:var(--display); font-size:17px; color:var(--muted); margin-top:1px; text-wrap:balance; }
+.step-b{ padding:10px 22px 18px; display:grid; gap:12px; min-width:0; }
+.step-nav{ display:flex; justify-content:space-between; gap:10px; padding:12px 22px 16px; border-top:1px solid var(--line-soft); }
+.sub{ border-top:1px solid var(--line-soft); padding-top:12px; display:grid; gap:8px; min-width:0; }
+.sub.first{ border-top:none; padding-top:0; }
+.subq{ display:flex; gap:6px 12px; align-items:baseline; flex-wrap:wrap; }
+.subq h3{ font-family:var(--body); font-size:14.5px; font-weight:700; }
+.lede{ color:var(--muted); font-size:14px; }
+.jotbox{ position:relative; }
+.jotbox textarea.jot{ margin-top:0; padding-right:52px; }
+.mic{ position:absolute; right:10px; bottom:12px; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--brand); display:grid; place-items:center; cursor:pointer; }
+.mic:hover{ border-color:var(--brand); background:var(--brand-soft); }
+.mic svg{ width:16px; height:16px; }
+.msesent{ font-family:var(--display); font-size:17.5px; line-height:2; }
+.msesent .sep{ color:var(--faint); }
+.mw{ font:inherit; color:var(--ink); background:none; border:none; border-bottom:1.5px dashed var(--faint); padding:0 1px; cursor:pointer; line-height:1.35; }
+.mw:hover{ border-bottom-color:var(--brand); color:var(--brand-ink); }
+.mw.chg{ color:var(--accent); border-bottom:2px solid var(--accent); }
+.mw.on{ background:var(--brand-soft); border-bottom:2px solid var(--brand); border-radius:4px 4px 0 0; }
+.mw.missing{ color:var(--crit); font-family:var(--body); font-size:14px; }
+.mw.opt{ color:var(--faint); font-family:var(--body); font-size:14px; }
+.mseed{ border:1px solid var(--brand); border-radius:10px; padding:10px 12px; background:var(--surface); display:grid; gap:8px; }
+.mseed-h{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.chgline{ color:var(--accent); }
+.acceptbar{ display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--brand-soft); border-radius:10px; padding:8px 12px; font-size:13.5px; color:var(--brand-ink); }
+.conf{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; border-radius:9px; padding:8px 11px; font-size:13.5px; }
+.conf > span:nth-last-child(2), .conf > span:first-child:not(.ck){ flex:1; min-width:180px; display:grid; gap:3px; }
+.conf.sug{ border:1px dashed var(--brand); background:var(--surface); }
+.conf.ok{ background:var(--ok-soft); }
+.conf .ck{ color:var(--ok); font-weight:800; flex:none; }
+.conf .acts{ display:flex; gap:6px; flex-wrap:wrap; }
+.scoreline{ font-size:13px; display:flex; gap:4px 14px; flex-wrap:wrap; align-items:baseline; }
+.draftbox{ background:var(--sunk); border-radius:9px; padding:10px 12px; font-size:14px; line-height:1.55; }
+.missbox{ background:var(--warn-soft); border-radius:10px; padding:10px 14px; font-size:13.5px; }
+.missbox ul{ margin:6px 0 0; padding-left:18px; display:grid; gap:3px; }
+.readybox{ background:var(--ok-soft); color:var(--ok); border-radius:10px; padding:10px 14px; font-size:14px; }
+.reviewdoc{ border:1px solid var(--paper-line); border-radius:10px; overflow:hidden; }
+.signrow{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.btn.big{ padding:10px 20px; font-size:15px; }
+.finish{ background:var(--ok-soft); border-radius:10px; padding:10px 14px; font-size:14px; display:flex; gap:6px 12px; flex-wrap:wrap; }
+.brief-t{ display:none; width:100%; align-items:center; gap:10px; justify-content:space-between; border:none; background:none; padding:12px 16px; cursor:pointer; text-align:left; color:var(--ink); font:inherit; }
+.brief-t small{ display:block; color:var(--muted); font-size:12.5px; }
+.brief-h{ padding:14px 16px 2px; }
+.brief-h h3{ font-size:17px; }
+.brief-b{ padding:4px 16px 14px; display:grid; gap:12px; }
+.bb{ display:grid; gap:6px; border-top:1px solid var(--line-soft); padding-top:10px; min-width:0; }
+.bmz{ display:grid; grid-template-columns:auto minmax(0,1fr) 92px; gap:4px 10px; align-items:center; font-size:13px; }
+.bmz .score{ font-family:var(--display); font-size:20px; font-weight:600; min-width:28px; text-align:right; }
+.bmz svg{ width:92px; height:30px; display:block; }
+.bmz .meta{ color:var(--muted); font-size:12px; }
+.bhw{ display:flex; gap:8px; align-items:baseline; font-size:13px; }
+.bhw .st{ margin-left:auto; flex:none; }
+@media (min-width:1101px){ .brief .card{ max-height:calc(100vh - 140px); overflow:auto; } }
+@media (max-width:1100px){ .brief{ order:-1; } .brief-t{ display:flex; } .brief-h{ display:none; } .brief:not(.open) .brief-b{ display:none; } .brief.open .brief-t .chev{ transform:rotate(180deg); } }
+@media (max-width:560px){ .step-h{ padding:14px 14px 4px; } .step-b{ padding:8px 14px 14px; } .step-nav{ padding:10px 14px 14px; } .step-h h2{ font-size:19px; } .stepq{ font-size:15.5px; } .msesent{ font-size:16px; } }
+/* small folds inside a section */
+.fold > summary{ list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; font-size:13.5px; padding:2px 0; }
+.fold > summary::-webkit-details-marker{ display:none; }
+.fold > summary::before{ content:""; width:6px; height:6px; flex:none; border-right:1.6px solid var(--muted); border-bottom:1.6px solid var(--muted); transform:rotate(-45deg); transition:transform .15s; margin:0 2px 0 1px; }
+.fold[open] > summary::before{ transform:rotate(45deg); }
+.fold > summary:hover::before{ border-color:var(--brand); }
+.fold > summary:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; border-radius:4px; }
+.fold > summary h3{ font-family:var(--body); font-size:14px; font-weight:700; }
+.fold > .fold-b{ padding-top:10px; }
+.fold .peek{ color:var(--muted); font-size:13px; min-width:0; }
+.fold-lab{ margin-left:auto; font-size:12.5px; font-weight:600; color:var(--brand); }
+.fold-lab::after{ content:attr(data-show); }
+.fold[open] > summary .fold-lab::after{ content:attr(data-hide); }
+.fold.mini > summary{ font-size:12.5px; color:var(--muted); font-weight:600; }
+.fold.mini > summary{ flex-wrap:nowrap; align-items:flex-start; }
+.fold.mini > summary::before{ margin-top:6px; }
+.ltr{ width:44px; height:44px; flex:none; border-radius:10px; display:grid; place-items:center; font-family:var(--display); font-size:26px; font-weight:600; color:var(--brand-ink); background:var(--brand-soft); position:relative; }
+.ltr.done{ background:var(--ok-soft); color:var(--ok); }
+.ltr.done::after{ content:"✓"; position:absolute; right:-5px; bottom:-5px; width:18px; height:18px; border-radius:50%; background:var(--ok); color:var(--surface); font-family:var(--body); font-size:11px; font-weight:800; display:grid; place-items:center; border:2px solid var(--surface); }
+.sx-h h2 small{ font-family:var(--body); font-size:14px; font-weight:500; color:var(--muted); margin-left:6px; letter-spacing:0; }
+.blk{ padding:14px 20px; border-top:1px solid var(--line-soft); }
+.blk-h{ display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin-bottom:10px; }
+.blk-h h3{ font-family:var(--body); font-size:14px; font-weight:700; }
+.blk-h .act{ margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; }
+.blk:last-child{ padding-bottom:18px; }
+
+/* goals strip */
+.goals{ display:grid; gap:6px; }
+.goal{ display:flex; gap:10px; align-items:baseline; font-size:13.5px; }
+.gk{ display:inline-grid; place-items:center; min-width:24px; height:20px; padding:0 6px; border-radius:6px; font-size:11.5px; font-weight:700; background:var(--accent-soft); color:var(--accent); flex:none; }
+.gk.none{ background:var(--sunk); color:var(--faint); }
+
+/* homework check-in */
+.hw{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; align-items:center; padding:8px 0; border-top:1px dashed var(--line-soft); }
+.hw:first-of-type{ border-top:none; }
+.hw .t{ display:flex; gap:8px; align-items:baseline; font-size:14px; min-width:0; }
+.hw .n{ grid-column:1 / -1; }
+@media (min-width:700px){ .hw{ grid-template-columns:minmax(0,1fr) auto minmax(0,170px); } .hw .n{ grid-column:auto; } }
+
+/* segmented choice */
+.seg{ display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface); flex-wrap:wrap; }
+.seg label{ position:relative; cursor:pointer; }
+.seg input{ position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+.seg span{ display:block; padding:5px 11px; font-size:13px; font-weight:500; color:var(--muted); border-left:1px solid var(--line); white-space:nowrap; }
+.seg label:first-child span{ border-left:none; }
+.seg input:checked + span{ background:var(--brand); color:var(--on-brand); }
+.seg input:focus-visible + span{ outline:2px solid var(--brand); outline-offset:-2px; }
+.seg.good input:checked + span{ background:var(--ok); color:var(--surface); }
+.seg input[value="Progressing"]:checked + span, .seg input[value="done"]:checked + span{ background:var(--ok); color:var(--surface); }
+.seg input[value="Worse"]:checked + span, .seg input[value="not"]:checked + span{ background:var(--crit); color:var(--surface); }
+.seg input[value="partly"]:checked + span, .seg input[value="No change"]:checked + span{ background:var(--warn); color:var(--surface); }
+
+/* fragments */
+.frags{ display:flex; flex-direction:column; gap:6px; }
+.frag{ display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:6px; align-items:center; background:var(--sunk); border:1px solid var(--line-soft); border-radius:9px; padding:4px 4px 4px 6px; }
+.frag.quote{ background:var(--paper); border-color:var(--paper-line); }
+.frag input.ft{ border:none; background:transparent; padding:5px 4px; font-size:14px; min-width:0; width:100%; }
+.frag.quote input.ft{ font-family:var(--display); font-size:15px; font-style:italic; }
+.frag input.ft:focus{ outline:none; }
+.frag:focus-within{ border-color:var(--brand); }
+.kind{ border:1px solid var(--line); background:var(--surface); border-radius:6px; padding:2px 7px; font-size:11.5px; font-weight:700; cursor:pointer; color:var(--muted); min-width:52px; }
+.frag.quote .kind{ color:var(--accent); border-color:var(--accent); font-family:var(--display); }
+.gsel{ border:1px solid var(--line); background:var(--surface); border-radius:6px; padding:3px 4px; font-size:12px; font-weight:600; color:var(--accent); max-width:118px; }
+.gsel.none{ color:var(--faint); }
+.x{ border:none; background:none; color:var(--faint); cursor:pointer; font-size:18px; line-height:1; padding:2px 6px; border-radius:6px; }
+.x:hover{ color:var(--crit); background:var(--crit-soft); }
+.addfrag{ display:flex; gap:8px; margin-top:8px; }
+.addfrag .inp{ flex:1; }
+.hintline{ font-size:12.5px; color:var(--muted); margin-top:6px; }
+.hintline kbd{ font-family:var(--body); font-size:11.5px; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 4px; background:var(--surface); }
+.writebar{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:12px 0 8px; }
+.writebar .muted{ font-size:12.5px; }
+.confirm{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; background:var(--warn-soft); color:var(--ink); border-radius:8px; padding:7px 10px; font-size:13px; margin-bottom:8px; }
+textarea.prose{ font-size:14.5px; line-height:1.6; min-height:150px; }
+textarea.jot{ font-size:14.5px; line-height:1.6; min-height:180px; margin-top:10px; }
+.dirs{ margin:0; padding-left:18px; font-size:13px; color:var(--muted); display:grid; gap:3px; }
+.dirs .gk{ margin-left:2px; }
+.acwrap{ position:relative; }
+.ac{ position:absolute; left:0; right:0; top:100%; margin-top:4px; z-index:30; background:var(--surface); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); padding:4px; display:grid; gap:2px; max-height:260px; overflow:auto; }
+.acopt{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; text-align:left; border:none; background:none; padding:7px 9px; border-radius:7px; font-size:13.5px; cursor:pointer; color:var(--ink); }
+.acopt.on, .acopt:hover{ background:var(--brand-soft); }
+.tokbox{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; border:1px solid var(--line); border-radius:8px; padding:6px 8px; background:var(--surface); min-height:44px; cursor:text; }
+.tokbox:focus-within{ border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft); }
+.tok{ display:inline-flex; gap:6px; align-items:center; background:var(--brand-soft); color:var(--brand-ink); border-radius:99px; padding:3px 4px 3px 10px; font-size:13px; font-weight:600; max-width:100%; }
+.tok small{ font-weight:500; color:var(--muted); }
+.tokx{ border:none; background:none; color:inherit; cursor:pointer; font-size:15px; line-height:1; padding:1px 5px; border-radius:50%; }
+.tokx:hover{ background:var(--surface); color:var(--crit); }
+.tokin{ flex:1; min-width:180px; border:none; outline:none; background:transparent; padding:4px 2px; font-size:14px; }
+small.en{ font-weight:500; color:var(--muted); font-size:12px; }
+.acopt.custom{ color:var(--brand-ink); font-weight:600; }
+.ivquick{ display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:8px; font-size:12.5px; color:var(--muted); }
+.ivquick:empty{ display:none; }
+.qchip{ border:1px dashed var(--line); background:var(--surface); border-radius:99px; padding:3px 9px; font-size:12.5px; cursor:pointer; color:var(--ink); }
+.qchip:hover{ border-color:var(--brand); color:var(--brand-ink); }
+
+/* MSE */
+.mse{ display:grid; gap:2px; }
+.mrow{ display:grid; grid-template-columns:150px minmax(0,1fr); gap:8px 14px; align-items:start; padding:7px 0; border-top:1px dashed var(--line-soft); }
+.mrow:first-child{ border-top:none; }
+.mrow .lab{ font-size:13.5px; font-weight:600; padding-top:4px; }
+.mrow .lab small{ display:block; font-weight:400; color:var(--faint); font-size:12px; }
+.mrow .lab .pill{ margin-top:4px; }
+@media (max-width:620px){ .mrow{ grid-template-columns:minmax(0,1fr); } }
+.msep{ width:1px; align-self:stretch; background:var(--line); margin:2px 4px; }
+.chip .more{ font-style:normal; color:var(--faint); font-weight:700; margin-left:-2px; }
+.mmore{ font-size:12.5px; align-self:center; margin-left:4px; }
+.mdet{ display:block; margin-top:6px; max-width:420px; }
+.chips{ display:flex; flex-wrap:wrap; gap:5px; }
+.chip{ position:relative; cursor:pointer; }
+.chip input{ position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+.chip span{ display:inline-flex; gap:6px; align-items:center; padding:4px 10px; border:1px solid var(--line); border-radius:99px; font-size:13px; background:var(--surface); color:var(--ink); }
+.chip:hover span{ border-color:var(--faint); }
+.chip input:checked + span{ background:var(--brand-soft); border-color:var(--brand); color:var(--brand-ink); font-weight:600; }
+.chip input:checked + span::before{ content:"✓"; font-size:11px; font-weight:800; }
+.chip input:focus-visible + span{ outline:2px solid var(--brand); outline-offset:2px; }
+.chip.was span{ box-shadow:inset 0 -2px 0 var(--line); }
+
+/* risk */
+.risk{ display:grid; gap:10px; }
+.riskq{ font-size:14.5px; font-weight:600; }
+.bigradio{ display:flex; gap:8px; flex-wrap:wrap; }
+.bigradio label{ position:relative; cursor:pointer; }
+.bigradio input{ position:absolute; opacity:0; inset:0; margin:0; }
+.bigradio span{ display:block; padding:8px 16px; border:1.5px solid var(--line); border-radius:9px; font-weight:600; font-size:14px; background:var(--surface); }
+.bigradio input:checked + span{ border-color:var(--ok); background:var(--ok-soft); color:var(--ok); }
+.bigradio input[value="yes"]:checked + span{ border-color:var(--crit); background:var(--crit-soft); color:var(--crit); }
+.bigradio input:focus-visible + span{ outline:2px solid var(--brand); outline-offset:2px; }
+.riskbox{ border:1px solid var(--crit); background:var(--crit-soft); border-radius:10px; padding:12px 14px; display:grid; gap:10px; }
+.riskbox .q{ display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap; font-size:13.5px; padding:5px 0; border-top:1px dashed var(--line); }
+.riskbox .q:first-of-type{ border-top:none; }
+.alert{ border-radius:8px; padding:8px 11px; font-size:13px; }
+.alert.crit{ background:var(--surface); border:1px solid var(--crit); }
+.alert.warn{ background:var(--warn-soft); }
+.alert.info{ background:var(--brand-soft); }
+
+/* interventions */
+.ivg{ display:grid; gap:8px; }
+.ivg .grp{ display:grid; grid-template-columns:76px minmax(0,1fr); gap:8px; align-items:start; }
+.ivg .grp > .ar{ justify-self:start; margin-top:5px; }
+details.more{ margin-top:10px; }
+details.more summary{ cursor:pointer; font-size:13px; font-weight:600; color:var(--brand); }
+details.more[open] summary{ margin-bottom:10px; }
+
+/* measures */
+.meas{ display:grid; gap:0; }
+.mz{ display:grid; grid-template-columns:auto minmax(0,1fr) 128px; gap:6px 14px; align-items:center; padding:10px 0; border-top:1px dashed var(--line-soft); }
+.mz:first-child{ border-top:none; padding-top:2px; }
+.mz .score{ font-family:var(--display); font-size:26px; font-weight:600; line-height:1; min-width:42px; text-align:right; }
+.mz .score small{ font-family:var(--body); font-size:11.5px; color:var(--faint); font-weight:500; display:block; margin-top:3px; }
+.mz .what b{ font-size:14px; }
+.mz .what .meta{ font-size:12.5px; color:var(--muted); display:flex; gap:4px 10px; flex-wrap:wrap; margin-top:2px; }
+.mz .what .meta .down{ color:var(--ok); font-weight:600; } .mz .what .meta .up{ color:var(--crit); font-weight:600; }
+.mz svg{ width:128px; height:40px; display:block; }
+.mz .inc{ grid-column:2 / -1; }
+@media (max-width:520px){ .mz{ grid-template-columns:auto minmax(0,1fr); } .mz svg{ grid-column:2; } }
+.ratings{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+.rate{ background:var(--sunk); border-radius:9px; padding:8px 10px; font-size:13px; }
+.rate b{ font-family:var(--display); font-size:20px; }
+.rate .bar{ height:5px; border-radius:3px; background:var(--line); margin-top:6px; position:relative; overflow:hidden; }
+.rate .bar i{ position:absolute; inset:0 auto 0 0; background:var(--portal); border-radius:3px; }
+
+/* goal progress */
+.gp{ border:1px solid var(--line); border-radius:10px; padding:12px 14px; display:grid; gap:8px; }
+.gp + .gp{ margin-top:10px; }
+.gp-h{ display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.gp-h q{ font-family:var(--display); font-size:15.5px; font-weight:500; quotes:"“" "”"; }
+.steps{ margin:0; padding-left:18px; font-size:13px; color:var(--muted); display:grid; gap:2px; }
+.said{ font-size:13px; background:var(--sunk); border-radius:8px; padding:7px 10px; display:grid; gap:3px; }
+.said .eyebrow{ font-size:10.5px; }
+.gp-row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.gp-row .inp{ flex:1 1 220px; }
+.sugg{ border:1px dashed var(--brand); background:var(--brand-soft); color:var(--brand-ink); border-radius:7px; padding:3px 9px; font-size:12.5px; cursor:pointer; text-align:left; }
+.sugg:hover{ border-style:solid; }
+
+/* process of change */
+.phases{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.phase{ position:relative; cursor:pointer; }
+.phase input{ position:absolute; opacity:0; inset:0; margin:0; }
+.phase span{ display:block; border:1px solid var(--line); border-radius:9px; padding:7px 9px; font-size:13px; height:100%; background:var(--surface); }
+.phase span b{ display:block; font-size:13.5px; }
+.phase span small{ color:var(--muted); font-size:11.5px; }
+.phase input:checked + span{ border-color:var(--brand); background:var(--brand-soft); }
+.phase input:focus-visible + span{ outline:2px solid var(--brand); outline-offset:2px; }
+.phase .was{ position:absolute; top:-8px; right:6px; font-size:10px; font-weight:700; background:var(--accent-soft); color:var(--accent); padding:0 5px; border-radius:4px; }
+@media (max-width:620px){ .phases{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* plan */
+.nextcard{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.cal{ width:54px; flex:none; border-radius:9px; overflow:hidden; border:1px solid var(--line); text-align:center; background:var(--surface); }
+.cal i{ display:block; font-style:normal; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; background:var(--accent); color:var(--surface); padding:2px 0; }
+.cal b{ display:block; font-family:var(--display); font-size:22px; line-height:1.3; }
+.nextcard .info{ flex:1; min-width:180px; }
+.nextcard .info b{ font-size:15px; }
+.nextcard .info p{ font-size:13px; color:var(--muted); }
+.booker{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.booker .inp{ width:auto; }
+.banner{ display:flex; gap:10px; align-items:flex-start; border-radius:10px; padding:10px 12px; font-size:13.5px; }
+.banner.plan{ background:var(--accent-soft); }
+.banner.portal{ background:var(--portal-soft); }
+.banner .body{ flex:1; min-width:0; display:grid; gap:6px; }
+.banner q{ font-family:var(--display); font-style:italic; quotes:"“" "”"; }
+.list{ display:grid; gap:6px; }
+.list .chk{ align-items:flex-start; }
+.list .chk input{ margin-top:3px; }
+.list .chk .gk{ margin-left:2px; }
+.subh{ font-size:12px; font-weight:700; color:var(--muted); margin:10px 0 6px; letter-spacing:.02em; }
+.radios{ display:grid; gap:6px; }
+
+/* side panel */
+.side .card{ overflow:hidden; }
+.stabs{ display:flex; border-bottom:1px solid var(--line); background:var(--sunk); }
+.stabs button{ flex:1; border:none; background:none; padding:10px 8px; font-size:13.5px; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; }
+.stabs button[aria-selected="true"]{ color:var(--brand-ink); border-bottom-color:var(--brand); background:var(--surface); }
+.spane{ max-height:calc(100vh - 230px); overflow:auto; }
+@media (max-width:1100px){ .spane{ max-height:none; } }
+.doc{ background:var(--paper); padding:20px 22px 24px; font-size:13.5px; line-height:1.55; }
+.doc h4{ font-family:var(--display); font-size:17px; font-weight:600; margin:0 0 2px; }
+.doc .dmeta{ font-size:12px; color:var(--muted); display:grid; grid-template-columns:auto minmax(0,1fr); gap:1px 10px; margin:10px 0 4px; padding:10px 0; border-block:1px solid var(--paper-line); }
+.doc .dmeta dt{ font-weight:600; } .doc .dmeta dd{ margin:0; color:var(--ink); }
+.doc section{ padding-top:12px; }
+.doc h5{ font-family:var(--display); font-size:15px; font-weight:600; margin:0 0 4px; display:flex; gap:8px; align-items:baseline; }
+.doc h5 i{ font-style:normal; font-size:20px; color:var(--brand-ink); }
+.doc p{ white-space:pre-wrap; margin:0 0 6px; }
+.doc ul{ margin:2px 0 6px; padding-left:18px; }
+.doc .blank{ color:var(--faint); font-style:italic; }
+.doc .chg{ color:var(--accent); font-size:12px; }
+.doc .sig{ margin-top:16px; padding-top:10px; border-top:1px solid var(--paper-line); font-size:12.5px; color:var(--muted); }
+.doc .add{ margin-top:10px; padding:8px 10px; border-left:3px solid var(--accent); background:var(--accent-soft); font-size:13px; }
+.ref{ padding:16px 18px; font-size:13.5px; display:grid; gap:10px; }
+.ref h4{ font-family:var(--display); font-size:16px; margin:0; }
+.ref .k{ font-size:12px; font-weight:700; color:var(--muted); margin-top:4px; }
+
+/* dock */
+.dock{ position:fixed; left:0; right:0; bottom:0; z-index:40; background:var(--surface); border-top:1px solid var(--line); box-shadow:0 -8px 24px -18px rgba(21,38,60,.4); padding-bottom:env(safe-area-inset-bottom,0px); }
+.dock .wrap{ display:flex; gap:10px 16px; align-items:center; flex-wrap:wrap; padding-block:10px; }
+.prog{ display:flex; gap:4px; }
+.prog a{ width:32px; height:32px; border-radius:8px; display:grid; place-items:center; font-family:var(--display); font-size:17px; font-weight:600; text-decoration:none; color:var(--muted); border:1.5px solid var(--line); }
+.prog a.done{ background:var(--ok-soft); color:var(--ok); border-color:transparent; }
+.dock .due{ font-size:13px; color:var(--muted); margin-right:auto; min-width:0; }
+.dock .due b{ color:var(--ink); font-weight:600; }
+.dock .due.late b{ color:var(--crit); }
+.dock .acts{ display:flex; gap:8px; flex-wrap:wrap; }
+.missing{ width:100%; background:var(--warn-soft); border-radius:8px; padding:8px 12px; font-size:13px; }
+.missing ul{ margin:4px 0 0; padding-left:18px; }
+
+/* locked */
+.locked{ padding:18px 20px; display:grid; gap:12px; }
+.locked .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+
+/* build spec view */
+.spec-h{ margin:14px 0 14px; display:grid; gap:6px; }
+.spec-h p{ color:var(--muted); max-width:75ch; }
+.loop{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:18px; }
+.loop .node{ padding:12px 14px; display:grid; gap:4px; align-content:start; }
+.loop .node b{ font-size:14px; }
+.loop .node p{ font-size:12.5px; color:var(--muted); }
+.loop .node.core{ border-color:var(--brand); background:var(--brand-soft); }
+@media (max-width:1000px){ .loop{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:520px){ .loop{ grid-template-columns:minmax(0,1fr); } }
+.tblwrap{ overflow-x:auto; }
+.tbl{ width:100%; border-collapse:collapse; font-size:13.5px; min-width:760px; }
+.tbl th{ text-align:left; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); font-weight:600; padding:10px 12px; border-bottom:1px solid var(--line); }
+.tbl td{ padding:10px 12px; border-bottom:1px solid var(--line-soft); vertical-align:top; }
+.tbl tr.grp td{ background:var(--sunk); font-family:var(--display); font-weight:600; font-size:15px; }
+.tbl td:first-child{ font-weight:600; width:19%; }
+.qs{ display:grid; gap:10px; margin-top:18px; }
+.qs .card{ padding:14px 16px; display:grid; gap:4px; }
+.qs .card b{ font-size:14.5px; }
+.qs .card p{ font-size:13.5px; color:var(--muted); }
+.qs .card p.todo{ color:var(--ink); display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+
+.toast{ position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--bg); padding:9px 16px; border-radius:9px; font-size:13.5px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:70; max-width:calc(100% - 32px); }
+.toast.on{ opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.3A5.7 5.7 0 0 1 16 10a5.7 5.7 0 0 1 10 3.7C26 20.8 16 27 16 27Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2.6" fill="currentColor"/></svg>
+      <div><b>Khalil Care</b><small>Session notes · clickable mockup</small></div>
+    </div>
+    <div class="ctrls">
+      <label for="who">Session to write up</label>
+      <select id="who" class="sel">
+        <option value="aisha">Aisha K. · Session 13 · Video · Yusuf Rahman, LCPC</option>
+        <option value="sumayyah">Sumayyah A. · Session 5 · In person · Maryam Qureshi (intern)</option>
+      </select>
+      <label class="switch" for="specToggle"><input type="checkbox" id="specToggle"> Build notes</label>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Screens"><div class="wrap" id="tabs">
+    <a href="#note" data-view="note">Progress note</a>
+    <a href="#build" data-view="build">Build spec</a>
+  </div></nav>
+</header>
+<div class="wrap demo-note"><span><b>Sample data only.</b> Both patients are made up. Nothing you type leaves this browser; edits are kept here so you can test freely.</span><button class="linkbtn" id="resetBtn" type="button">Reset the sample data</button></div>
+<main class="wrap" id="app"></main>
+<div class="dock" id="dock" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===================== Reference data ===================== */
+const NOW = new Date("2026-12-02T17:05:00");   /* the mockup's "now": just after Aisha's 4:00 PM session */
+const AREAS = [
+  {k:"aql",  name:"'Aql", en:"cognition"}, {k:"nafs", name:"Nafs", en:"behavior"}, {k:"ruh", name:"Ruh", en:"spirit"}, {k:"ihsas", name:"Ihsas", en:"emotions"}, {k:"ijt", name:"Ijtima'i", en:"social"}
+];
+const AREA = Object.fromEntries(AREAS.map(a=>[a.k,a]));
+const PHASES = [
+  {k:"murabatah", name:"Murabatah", gloss:"Alliance", pt:"Inqiyad", ptEn:"willingness to engage"},
+  {k:"mukashafah",name:"Mukashafah",gloss:"Uncovering", pt:"Inkishaf", ptEn:"introspective self-awareness"},
+  {k:"mualajah",  name:"Mu'alajah", gloss:"Treatment", pt:"I'tidal", ptEn:"balance"},
+  {k:"muwasalah", name:"Muwasalah", gloss:"Continuity", pt:"Ittihad", ptEn:"integrative unity"}
+];
+/* TIIP interventions by area, same list as the treatment plan mockup. One intervention can sit in more than one area. */
+const TX = [
+  ["RIDA",["aql"]],["Qur'anic reappraisal",["aql"]],["Thought records (Inkishaf)",["aql"]],["Socratic questioning",["aql"]],["Khawatir psychoeducation",["aql"]],["Worry postponement and problem solving",["aql"]],["Fiqh-informed psychoeducation",["aql","ruh"]],
+  ["Functional analysis",["nafs"]],["Mujahadah and mukhalafah",["nafs"]],["Riyadhat by tadrij (small graded steps)",["nafs"]],["Positive opposites",["nafs"]],["Exposure hierarchy",["nafs"]],["“If-then” rules for urges",["nafs"]],["Building himmah",["nafs"]],
+  ["Salah, tilawah and dhikr at a sustainable dose",["ruh","nafs"]],["Du'a (al-hamm wa al-hazan, du'a of Yunus)",["ruh","ihsas"]],["Tawakkul at I'tidal",["ruh"]],["Istikhara",["ruh"]],["Asma' al-Husna",["ruh"]],["Morning and evening adhkar",["ruh"]],["Trusted imam or scholar (with consent)",["ruh","ijt"]],
+  ["Empathic reflection and evocative responding",["ihsas"]],["Primary vs secondary emotion work",["ihsas"]],["Regulation through muhasabah and muraqabah",["ihsas","ruh"]],["Two-chair self-critic work",["ihsas"]],["Empty-chair (unfinished business)",["ihsas"]],["Changing emotion with emotion",["ihsas"]],["Grounding skills",["ihsas"]],
+  ["Reconnect with family and community",["ijt","nafs"]],["Family session (with consent)",["ijt"]],["Boundaries with family",["ijt"]],["Suhbah",["ijt","ruh"]],["Khidmah at a healthy dose",["ijt","ruh"]]
+];
+const TXA = Object.fromEntries(TX);
+/* English for the legal record (Nov 30): short hints on screen, and the full wording the note prints */
+const TXEN = {"RIDA":"Recognize, Identify, Decouple, Alternative formulation","Qur'anic reappraisal":"reframing hardship through the Qur'an","Thought records (Inkishaf)":"Inkishaf: introspective self-awareness","Khawatir psychoeducation":"khawatir: passing thoughts","Fiqh-informed psychoeducation":"fiqh: Islamic jurisprudence","Mujahadah and mukhalafah":"striving against, and acting opposite to, unhelpful urges","Riyadhat by tadrij (small graded steps)":"practice exercises, built up gradually","Building himmah":"himmah: will and resolve","Salah, tilawah and dhikr at a sustainable dose":"prayer, Qur'an recitation, remembrance of God","Du'a (al-hamm wa al-hazan, du'a of Yunus)":"supplication against worry and grief","Tawakkul at I'tidal":"balanced reliance on God","Istikhara":"prayer for guidance in a decision","Asma' al-Husna":"the Beautiful Names of God","Morning and evening adhkar":"remembrances of God","Trusted imam or scholar (with consent)":"imam: religious leader","Regulation through muhasabah and muraqabah":"self-reflection and self-monitoring","Suhbah":"good company","Khidmah at a healthy dose":"service to others"};
+const TXNOTE = {"RIDA":"RIDA (Recognize, Identify, Decouple, Alternative formulation)","Qur'anic reappraisal":"Qur'anic reappraisal (reframing hardship through the Qur'an as test, meaning and growth)","Thought records (Inkishaf)":"Thought records (Inkishaf: introspective self-awareness)","Khawatir psychoeducation":"Khawatir psychoeducation (teaching about passing thoughts)","Fiqh-informed psychoeducation":"Fiqh-informed psychoeducation (drawing on Islamic jurisprudence)","Mujahadah and mukhalafah":"Mujahadah and mukhalafah (striving against, and acting opposite to, unhelpful urges)","Riyadhat by tadrij (small graded steps)":"Riyadhat by tadrij (practice exercises built up in small graded steps)","Building himmah":"Building himmah (will and resolve)","Salah, tilawah and dhikr at a sustainable dose":"Salah, tilawah and dhikr (prayer, Qur'an recitation and remembrance of God) at a sustainable dose","Du'a (al-hamm wa al-hazan, du'a of Yunus)":"Du'a, supplication (the Prophetic prayer against worry and grief, al-hamm wa al-hazan, and the prayer of the Prophet Jonah, Yunus)","Tawakkul at I'tidal":"Tawakkul at I'tidal (balanced reliance on God)","Istikhara":"Istikhara (prayer for guidance in a decision)","Asma' al-Husna":"Asma' al-Husna (reflection on the Beautiful Names of God)","Morning and evening adhkar":"Morning and evening adhkar (remembrances of God)","Trusted imam or scholar (with consent)":"Trusted imam (religious leader) or scholar, with consent","Regulation through muhasabah and muraqabah":"Regulation through muhasabah and muraqabah (self-reflection and self-monitoring)","Suhbah":"Suhbah (good company)","Khidmah at a healthy dose":"Khidmah (service to others) at a healthy dose"};
+const txNote = t => TXNOTE[t] || t;
+const MEASFULL = {"PHQ-9":"Patient Health Questionnaire-9","GAD-7":"Generalized Anxiety Disorder-7","CORE-10":"Clinical Outcomes in Routine Evaluation-10"};
+/* English for built-in wording (plan steps, suggested homework). What the clinician types is left as written (Dec 1). */
+const GLOSS = [["RIDA","Recognize, Identify, Decouple, Alternative formulation"],["TIIP","Traditional Islamically Integrated Psychotherapy"],["PHQ-9","Patient Health Questionnaire-9"],["GAD-7","Generalized Anxiety Disorder-7"],["CORE-10","Clinical Outcomes in Routine Evaluation-10"],["C-SSRS","Columbia-Suicide Severity Rating Scale"],["CBT","cognitive behavioral therapy"],["SI","suicidal ideation"],["HI","homicidal ideation"],
+  ["Fajr","dawn prayer"],["Dhuhr","midday prayer"],["Asr","afternoon prayer"],["Maghrib","sunset prayer"],["Isha","night prayer"],["salah","prayer"],["salat","prayer"],["du'a","supplication"],["dhikr","remembrance of God"],["adhkar","remembrances of God"],["tilawah","Qur'an recitation"],["halaqah","religious study circle"],["masjid","mosque"],["imam","religious leader"],["khutbah","sermon"],["jumu'ah","Friday congregational prayer"],["Allah","God"],
+  ["'aql","cognition"],["nafs","behavior"],["ruh","spirit"],["ihsas","emotions"],["ijtima'i","social"],["qalb","heart"],["Murabatah","alliance"],["Mukashafah","uncovering"],["Mu'alajah","treatment"],["Muwasalah","continuity"],["Inqiyad","willingness to engage"],["Inkishaf","introspective self-awareness"],["I'tidal","balance"],["Ittihad","integrative unity"],
+  ["tawakkul","reliance on God"],["istikhara","prayer for guidance"],["waswasa","intrusive whispers"],["khawatir","passing thoughts"],["himmah","will and resolve"],["suhbah","good company"],["khidmah","service to others"],["muhasabah","self-reflection"],["muraqabah","self-monitoring"],["riyadhat","practice exercises"],["tadrij","gradual steps"],["mujahadah","striving"],["mukhalafah","acting opposite to an urge"],["sabr","patience"],["qadar","divine decree"],["fiqh","Islamic jurisprudence"]];
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function glossFind(text){ const out = []; (text ? GLOSS : []).forEach(([t,en])=>{ const acr = /^[A-Z0-9-]+$/.test(t); const m = new RegExp("(?<![A-Za-z'])"+reEsc(t)+"(?![A-Za-z'])", acr ? "" : "i").exec(text); if(m) out.push({t, en, i:m.index, len:m[0].length}); }); return out; }
+function glossDone(text, x){ return /^\s*[(\[]/.test(text.slice(x.i+x.len)) || /[(\[]\s*$/.test(text.slice(0, x.i)); }
+function glossText(text){ if(!text) return text; let out = text;
+  glossFind(text).filter(x=>!glossDone(text, x)).sort((a,b)=>b.i-a.i).forEach(x=>{ const before = out.slice(0, x.i), inQuote = (before.split("“").length - before.split("”").length) > 0;
+    out = out.slice(0, x.i+x.len) + (inQuote ? ` [${x.en}]` : ` (${x.en})`) + out.slice(x.i+x.len); });
+  return out; }
+const areaNote = k => `${AREA[k].name} (${AREA[k].en})`;
+function phaseNote(k){ const ph = PHASES.find(x=>x.k===k); return `${ph.name} (${ph.gloss.toLowerCase()}), patient's side ${ph.pt} (${ph.ptEn})`; }
+const mseNote = v => /^A&O/.test(v) ? "alert and oriented to person, place and time (A&O times 3)" : mseLow(v);
+function posNote(p, n){ if(p.mode!=="video") return "place of service 11 (office)"; const mod = (PAYERS[p.payer]||{}).mod;
+  const where = n.ptHome==="home" ? "place of service 10 (telehealth in the patient's home)" : n.ptHome==="other" ? "place of service 02 (telehealth outside the patient's home)" : "place of service not set";
+  return where + (mod==="95" ? ", modifier 95 (synchronous audio and video telehealth)" : mod==="GT" ? ", modifier GT (interactive audio and video telecommunications)" : ""); }
+/* Mental status exam: InSync's 17 findings and options, in InSync's order (InSync “MSE & Evaluations”, Nov 30).
+   wnl = InSync's within-normal-limits options, abn = its abnormal ones, more = InSync opens a sub-list for these,
+   norm = what “All within normal limits” picks, single = one answer only, optional = not needed to sign. */
+const MSE = [
+  {k:"appearance", name:"Appearance", wnl:["weight","hygiene","casually groomed","neat","well-groomed"], abn:["bizarre","disheveled","frail looking","inappropriate","other","poor posture","slouched","stooped"], more:["weight","hygiene","other"], norm:"well-groomed"},
+  {k:"attitude", name:"Attitude", wnl:["cooperative","pleasant"], abn:["belligerent","evasive","fearful","guarded","passive","suspicious","threatening","uncooperative"], norm:"cooperative"},
+  {k:"psychomotor", name:"Psychomotor activity", wnl:["normal"], abn:["agitated","hyperactive","psychomotor agitation","slow","tremors/tics"], norm:"normal"},
+  {k:"affect", name:"Affect", wnl:["normal","appropriate"], abn:["blunted","constricted","expansive","flat","inappropriate"], norm:"appropriate"},
+  {k:"mood", name:"Mood", hint:"as they describe it", wnl:["calm","euthymic","friendly","happy","relaxed","optimistic"], abn:["angry","anxious","apprehensive","blue","exhausted","depressed","desperate","discouraged","distrustful","elevated","euphoric","fearful","frustrated","guarded","guilty","hopeless","hypomanic","irritable","labile","manic","overwhelmed","panicky","paranoid","sad","pessimistic","stressed","tearful","tense","unhappy","worried"], norm:"euthymic"},
+  {k:"speech", name:"Speech", wnl:["clear"], abn:["delayed","impoverished","incoherent","loud","monotone","perseverating","pressured","rapid","slurred","soft","spontaneous","slow"], norm:"clear"},
+  {k:"process", name:"Thought process", wnl:["clear","concrete","normal","intact"], abn:["circumstantial","distractible","flight of ideas","illogical","loosening of associations","obsessive","racing thoughts","rational","tangential","thought blocking"], norm:"normal"},
+  {k:"content", name:"Thought content and perceptions", wnl:["concrete","lucid"], abn:["abstract","delusions","depersonalization","derealization","hallucinations","hypochondria","ideas of reference","impairment of esteem","obsessions","poverty of thought","psychosis"], more:["delusions","hallucinations"], norm:"lucid"},
+  {k:"orientation", name:"Orientation", wnl:["A&O times 3"], abn:["person","place","time"], more:["A&O times 3"], norm:"A&O times 3"},
+  {k:"memory", name:"Memory", wnl:["intact"], abn:["did not assess","impaired","recent","remote"], norm:"intact"},
+  {k:"judgment", name:"Judgment", wnl:["normal"], abn:["did not assess","fair","poor"], norm:"normal", single:true},
+  {k:"insight", name:"Insight", wnl:["good"], abn:["did not assess","fair","poor"], norm:"good", single:true},
+  {k:"concentration", name:"Concentration", wnl:["good"], abn:["did not assess","fair","poor"], norm:"good", single:true},
+  {k:"intelligence", name:"Intelligence", wnl:["average & above"], abn:["did not assess","below average"], norm:"average & above", single:true},
+  {k:"behavior", name:"Behavior", wnl:["cooperative","engaged","motivated","normal","open","pleasant"], abn:["apathetic","compliant but poorly motivated","defensive","defiant","evasive","hostile","negativistic","oppositional","shy","uncooperative","unmotivated","withdrawn"], norm:"engaged"},
+  {k:"attention", name:"Attention", wnl:["attentive"], abn:["distracted","fidgety","hyper","restless","short attention span"], norm:"attentive"},
+  {k:"daily", name:"Daily patterns", hint:"optional", wnl:["Functioning at Work","Self Care","Sleep","Socialization with others"], abn:["Medication Compliance"], more:["Functioning at Work","Self Care","Sleep","Socialization with others","Medication Compliance"], optional:true}
+];
+const MSE_REQ = MSE.filter(d=>!d.optional);
+const mseLow = v => /^A&O/.test(v) ? v : v.toLowerCase();
+const CSSRS = ["Wish to be dead (past month)","Thoughts of killing themself (past month)","Thought about how they might do it","Some intention of acting on the thoughts","Started to work out details or a plan","Any preparatory act or attempt (past 3 months)"];
+const ATTEND = ["Patient","Husband","Wife","Parent or guardian","Other"];
+const CLIN = {
+  yusuf:{name:"Yusuf Rahman, LCPC", short:"Yusuf Rahman", intern:false},
+  maryam:{name:"Maryam Qureshi, counseling intern", short:"Maryam Qureshi", intern:true, sup:"Dr. Bilal Ahmed"}
+};
+const BANDS = {
+  "CORE-10":[[0,5,"Healthy"],[6,10,"Low"],[11,14,"Mild"],[15,19,"Moderate"],[20,24,"Moderate to severe"],[25,40,"Severe"]],
+  "PHQ-9":[[0,4,"Minimal"],[5,9,"Mild"],[10,14,"Moderate"],[15,19,"Moderately severe"],[20,27,"Severe"]],
+  "GAD-7":[[0,4,"Minimal"],[5,9,"Mild"],[10,14,"Moderate"],[15,21,"Severe"]]
+};
+const MAXS = {"CORE-10":40,"PHQ-9":27,"GAD-7":21};
+const WHAT = {"CORE-10":"Overall distress","PHQ-9":"Depression","GAD-7":"Anxiety"};
+
+/* Goals from the Depression starter plan (KCEDT-110), as signed for each patient */
+function depGoals(actN){ return [
+  {k:"g1", areas:["ihsas"], goal:"I want to feel like myself again and stop beating myself up.", short:"Feel like myself again; stop beating myself up",
+   steps:[["Names the primary emotion under her low mood or anger, and the need beneath it",6]],
+   tx:["Empathic reflection and evocative responding","Primary vs secondary emotion work","Two-chair self-critic work","Du'a (al-hamm wa al-hazan, du'a of Yunus)"],
+   words:["mood","sad","hard on myself","critic","shame","guilt","cry","cried","tear","beat","myself","feel","heavy","empty","angry","argument"]},
+  {k:"g2", areas:["aql"], goal:"I want to see things as they really are and have hope again.", short:"See things as they are; have hope again",
+   steps:[["Identifies her 3 most frequent negative thoughts and the distortions in them, using thought records",4],["Uses RIDA or a thought record on her own at least 3 times a week",8]],
+   tx:["RIDA","Thought records (Inkishaf)","Qur'anic reappraisal","Socratic questioning"],
+   words:["thought","think","rida","fault","hope","record","believe","never","always","should","worth"]},
+  {k:"g3", areas:["nafs","ruh"], goal:"I want to get my life and my worship moving again.", short:"Get life and worship moving again",
+   steps:[[`Does at least ${actN} planned, valued activities a week (one with family or community)`,4],["Keeps the five daily prayers at a sustainable dose on at least 5 days a week",6]],
+   tx:["Functional analysis","Riyadhat by tadrij (small graded steps)","Positive opposites","Salah, tilawah and dhikr at a sustainable dose","Reconnect with family and community"],
+   words:["pray","prayer","salah","fajr","dhuhr","asr","maghrib","isha","halaqah","masjid","quran","qur'an","dhikr","adhkar","walk","activity","gym","friend","class","work","out of bed","went","go"]}
+]; }
+
+/* ===================== Sample patients (made up) ===================== */
+function seed(){
+  const P = {};
+  P.aisha = {
+    id:"aisha", name:"Aisha K.", first:"Aisha", pr:{s:"she", o:"her", p:"her"}, age:32, payer:"Blue Cross (commercial)", service:"Individual psychotherapy",
+    clin:"yusuf", session:13, date:"2026-12-02", mode:"video", start:"16:00", end:"16:53", loc:"Illinois",
+    dx:["F32.1","Major depressive disorder, single episode, moderate"],
+    plan:{version:2, signedOn:"2026-09-02", signedBy:"Yusuf Rahman, LCPC", phase:"mukashafah", freq:"Weekly", sessions:16, reviewDue:"90 days since the plan was signed on Sep 2", goals:depGoals(4)},
+    booking:{date:"2026-12-09", time:"16:00", mode:"video", how:"Booked by Aisha in the portal on Nov 30"},
+    measures:[
+      {k:"PHQ-9", series:[["2026-08-24",14,"intake"],["2026-10-20",11],["2026-12-01",8]], item9:"Not at all", src:"Portal check-in, Dec 1"},
+      {k:"CORE-10", series:[["2026-08-26",24,"session 1"],["2026-09-16",21,"session 4"],["2026-10-14",17,"session 8"],["2026-11-25",13,"session 12"]], src:"Portal, every 4th session", nextAt:16},
+      {k:"GAD-7", series:[["2026-08-24",9,"intake"],["2026-12-01",5]], src:"Portal check-in, Dec 1"}
+    ],
+    ratings:{date:"2026-11-30", why:"before her plan review", prev:[2,3,2], now:[6,5,7]},
+    hwPortal:{0:{v:"partly", t:"ticked 2 days (Mon, Thu)"}, 1:{v:"done", t:"ticked it Sat"}},
+    last:{session:12, date:"2026-11-25", mode:"video", by:"Yusuf Rahman, LCPC",
+      S:"Aisha reported a heavy week around her cousin's wedding and skipped the Sunday halaqah (religious study circle). She said, “I smiled all day and then cried the whole drive home.” She completed a thought record on one day.",
+      mse:{appearance:["well-groomed"], attitude:["cooperative"], psychomotor:["normal"], affect:["constricted"], mood:["sad","discouraged"], speech:["clear"], process:["clear"], content:["impairment of esteem"], orientation:["A&O times 3"], memory:["intact"], judgment:["normal"], insight:["good"], concentration:["good"], intelligence:["average & above"], behavior:["engaged"], attention:["attentive"], daily:["Sleep","Self Care"]},
+      risk:"None reported", ivx:["Two-chair self-critic work","Thought records (Inkishaf)","Riyadhat by tadrij (small graded steps)"],
+      goals:{g1:"No change", g2:"Progressing", g3:"No change"},
+      A:"Mood dipped around a family event; shame and the inner critic were prominent. Engaged well with two-chair work.",
+      homework:[{t:"Thought record on 3 days", ph:"the thought records", g:"g2"},{t:"Walk with her sister on Saturday", ph:"the walk with her sister on Saturday", g:"g3"},{t:"Morning adhkar after Fajr", ph:"the morning adhkar after Fajr", g:"g3"}],
+      next:"Continue two-chair work on the inner critic; review thought records."}
+  };
+  P.sumayyah = {
+    id:"sumayyah", name:"Sumayyah A.", first:"Sumayyah", pr:{s:"she", o:"her", p:"her"}, age:24, payer:"Blue Cross (commercial)", service:"Individual psychotherapy",
+    clin:"maryam", session:5, date:"2026-12-01", mode:"inperson", start:"14:00", end:"14:45", loc:null,
+    dx:["F32.1","Major depressive disorder, single episode, moderate"],
+    plan:{version:1, signedOn:"2026-11-12", signedBy:"Maryam Qureshi, counseling intern", cosignBy:"Dr. Bilal Ahmed", phase:"murabatah", freq:"Weekly", sessions:14, reviewDue:null, goals:depGoals(3),
+      talk:{goal:"g3", date:"2026-11-14", text:"I'm not sure about the prayer goal. Can we start smaller?"}},
+    booking:null,
+    measures:[
+      {k:"PHQ-9", series:[["2026-10-27",16,"intake"],["2026-11-30",15]], item9:"Not at all", src:"Portal check-in, Nov 30"},
+      {k:"CORE-10", series:[["2026-10-29",20,"session 1"],["2026-11-17",18,"session 4"]], src:"Portal, every 4th session", nextAt:8}
+    ],
+    ratings:null,
+    hwPortal:{1:{v:"partly", t:"ticked 1 of 3 days"}},
+    last:{session:4, date:"2026-11-24", mode:"inperson", by:"Maryam Qureshi, counseling intern (co-signed by Dr. Bilal Ahmed)",
+      S:"Sumayyah described most days as “just getting through.” She has stayed home since graduating, apart from errands with her mother, and has not contacted friends from school.",
+      mse:{appearance:["casually groomed"], attitude:["cooperative"], psychomotor:["slow"], affect:["constricted"], mood:["depressed","hopeless"], speech:["soft"], process:["clear"], content:["lucid"], orientation:["A&O times 3"], memory:["intact"], judgment:["normal"], insight:["fair"], concentration:["fair"], intelligence:["average & above"], behavior:["withdrawn"], attention:["attentive"], daily:["Sleep","Socialization with others"]},
+      risk:"None reported", ivx:["Empathic reflection and evocative responding","Functional analysis"],
+      goals:{g1:"No change", g2:"No change", g3:"No change"},
+      A:"Early alliance building (Murabatah). Withdrawal maintained by low energy and avoidance of questions about her plans.",
+      homework:[{t:"Text one friend from school", ph:"texting one friend from school", g:"g3"},{t:"Short walk after Asr on 3 days", ph:"the short walks after Asr", g:"g3"}],
+      next:"Functional analysis of a typical day; start a small activity plan."}
+  };
+  return P;
+}
+function seedNotes(){
+  return {
+    aisha:{
+      status:"draft", type:"review", step:"talk", attended:["Patient"], start:"16:00", end:"16:53", editTimes:false, locOk:true, ptHome:"home",
+      jot:["mood better most of wk. 2 rough days tue/wed after argument w/ sister", "\u201cI'm still really hard on myself when I mess up\u201d", "two-chair w/ the critic, harsh at first, softened by the end, teary", "caught 'it's all my fault' thought in the moment. used RIDA once on her own", "praying 4 of 5 most days, fajr hardest", "\u201cI actually wanted to go to halaqah this time\u201d", "sleep ~7 hrs, appetite back to normal"].join("\n"),
+      S:"", Sjot:"", Sedited:false,
+      mse:{appearance:["well-groomed"], attitude:["cooperative"], psychomotor:["normal"], affect:["appropriate"], mood:["euthymic","tearful"], speech:["clear"], process:["clear"], content:["impairment of esteem"], orientation:["A&O times 3"], memory:["intact"], judgment:["normal"], insight:["good"], concentration:["good"], intelligence:["average & above"], behavior:["engaged"], attention:["attentive"], daily:["Sleep","Self Care"]},
+      mseDet:{"daily:Sleep":"about 7 hours a night, better than last month"},
+      mseFrom:"last", obs:"Brief tearfulness when describing the argument with her sister; brightened when talking about the halaqah. Engaged throughout.",
+      risk:"none", cssrs:{}, others:null, riskLevel:null, riskWhy:"",
+      ivx:["Two-chair self-critic work","RIDA","Riyadhat by tadrij (small graded steps)"],
+      incl:{"PHQ-9":true,"CORE-10":true,"GAD-7":true},
+      goals:{g1:{ok:true, st:"Progressing", line:"Mood lifting; the inner critic is still strong after conflict."}, g2:{ok:true, st:"Progressing", line:"Caught “it's all my fault” in the moment and used RIDA on her own."}, g3:{st:null, line:""}},
+      phase:"mukashafah", A:"",
+      focus:[], focusNote:"", hwNext:[], hwCustom:[], planChange:"review", talkDone:false, book:{date:"", time:""}, noBook:"",
+      addenda:[], signedAt:null, returned:null
+    },
+    sumayyah:{
+      status:"draft", type:"routine", step:"talk", attended:["Patient"], start:"14:00", end:"14:45", editTimes:true, locOk:false, ptHome:null,
+      jot:"", S:"", Sjot:"", Sedited:false,
+      mse:JSON.parse(JSON.stringify(PTS.sumayyah.last.mse)), mseDet:{}, mseFrom:"last", obs:"", risk:null, cssrs:{}, others:null, riskLevel:null, riskWhy:"",
+      ivx:[], incl:{"PHQ-9":true,"CORE-10":true},
+      goals:{g1:{st:null,line:""}, g2:{st:null,line:""}, g3:{st:null,line:""}},
+      phase:"murabatah", A:"",
+      focus:[], focusNote:"", hwNext:[], hwCustom:[], planChange:"none", talkDone:false, book:{date:"2026-12-08", time:"14:00"}, noBook:"",
+      addenda:[], signedAt:null, returned:null
+    }
+  };
+}
+
+/* ===================== State ===================== */
+const KEY = "kc-soap-mockup-v9";
+const PTS = seed();
+let S = {cur:"aisha", spec:false, side:"preview", notes:seedNotes(), confirmRedo:false, missing:null, nextId:100, fold:{}, showAll:false, mseEdit:null, goalEdit:{}, focusEdit:false, hwEdit:false, editA:false, editS:false, briefOpen:false};
+function load(){ try{ const raw = localStorage.getItem(KEY); if(raw){ const x = JSON.parse(raw); if(x && x.notes && x.notes.aisha) S = Object.assign(S, x); } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({cur:S.cur, spec:S.spec, side:S.side, notes:S.notes, nextId:S.nextId, fold:S.fold, showAll:S.showAll})); }catch(e){} }
+load();
+
+const P = () => PTS[S.cur];
+const N = () => S.notes[S.cur];
+const C = () => CLIN[P().clin];
+
+/* ===================== Helpers ===================== */
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cap = s => s ? s.charAt(0).toUpperCase()+s.slice(1) : s;
+const D = d => new Date(d+"T12:00:00");
+function fmtDate(d, opt){ return D(d).toLocaleDateString("en-US", Object.assign({weekday:"short", month:"short", day:"numeric", year:"numeric"}, opt||{})); }
+function fmtShort(d){ return D(d).toLocaleDateString("en-US",{month:"short", day:"numeric"}); }
+function fmtTime(t){ if(!t) return ""; let [h,m] = t.split(":").map(Number); const ap = h>=12?"PM":"AM"; h = h%12||12; return `${h}:${String(m).padStart(2,"0")} ${ap}`; }
+function fmtDT(dt){ return dt.toLocaleDateString("en-US",{weekday:"short", month:"short", day:"numeric"})+", "+dt.toLocaleTimeString("en-US",{hour:"numeric", minute:"2-digit"}); }
+function minutes(n){ if(!n.start||!n.end) return 0; const [a,b] = n.start.split(":").map(Number), [c,d] = n.end.split(":").map(Number); return Math.max(0,(c*60+d)-(a*60+b)); }
+function cpt(min){ if(min<16) return {code:"—", why:"Under 16 minutes is not billable as psychotherapy"}; if(min<=37) return {code:"90832", why:"16 to 37 minutes"}; if(min<=52) return {code:"90834", why:"38 to 52 minutes"}; return {code:"90837", why:"53 minutes or more"}; }
+/* Payer table (sample row). Billing keeps one row per payer; the video modifier (95, GT or none) comes from here. */
+const PAYERS = {"Blue Cross (commercial)": {mod:"95"}};
+function pos(p, n){
+  if(p.mode!=="video") return "POS 11";
+  const mod = (PAYERS[p.payer]||{}).mod;
+  const where = n && n.ptHome==="home" ? "POS 10" : n && n.ptHome==="other" ? "POS 02" : "POS 10 or 02";
+  return where + (mod ? ` · modifier ${mod}` : "");
+}
+function posWhy(p, n){ return p.mode==="video" ? `; ${n.ptHome==="other" ? "patient not at home" : n.ptHome==="home" ? "patient at home" : "say where the patient was"}; modifier from the payer table` : ""; }
+function band(k, v){ const b = (BANDS[k]||[]).find(x=>v>=x[0] && v<=x[1]); return b ? b[2] : ""; }
+function ord(n){ const s = ["th","st","nd","rd"], v = n%100; return n+(s[(v-20)%10]||s[v]||s[0]); }
+function joinList(a){ if(a.length<2) return a.join(""); return a.slice(0,-1).join(", ")+(a.length>2?",":"")+" and "+a[a.length-1]; }
+function addDaysISO(d, n){ const x = D(d); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10); }
+function businessDays(from, n){ const x = new Date(from); let k = 0; while(k<n){ x.setDate(x.getDate()+1); const w = x.getDay(); if(w!==0 && w!==6) k++; } return x; }
+function goalOf(p, k){ return p.plan.goals.find(g=>g.k===k); }
+function gnum(p, k){ return p.plan.goals.findIndex(g=>g.k===k)+1; }
+function areaTags(arr){ return (arr||[]).map(a=>`<span class="ar ar-${a}">${esc(AREA[a].name)} · ${esc(AREA[a].en)}</span>`).join(" "); }
+function src(kind, text){ return `<span class="src ${kind}">${esc(text)}</span>`; }
+function spec(html){ return `<div class="spec">${html}</div>`; }
+/* Folding: sections and optional parts remember whether they're open, per patient */
+function isOpen(id, def){ const k = S.cur+":"+id; return Object.prototype.hasOwnProperty.call(S.fold, k) ? S.fold[k] : def; }
+function setOpen(id, v){ S.fold[S.cur+":"+id] = v; }
+function fold(id, def, summary, body, cls){ return `<details class="fold ${cls||""}" id="${id}" ${isOpen(id,def)?"open":""}><summary>${summary}</summary><div class="fold-b">${body}</div></details>`; }
+const CHEV = `<svg class="chev" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("on"), 2600); }
+function dueAt(p, n){ const d = new Date(p.date+"T"+(n.end||p.end)+":00"); return new Date(d.getTime()+24*3600e3); }
+function hoursLeft(dt){ return (dt - NOW)/3600e3; }
+function spanText(h){ const a = Math.abs(h); const hh = Math.floor(a), mm = Math.round((a-hh)*60); return hh>0 ? `${hh} h ${mm} min` : `${mm} min`; }
+
+/* ===================== Writing the Subjective (mock of the language model) ===================== */
+const ABBR = [[/\bwks\b/gi,"weeks"],[/\bwk\b/gi,"week"],[/\bw\/o\b/gi,"without"],[/\bw\//gi,"with "],[/\bb\/c\b/gi,"because"],[/\bbc\b/gi,"because"],[/\bhrs\b/gi,"hours"],[/\bhr\b/gi,"hour"],[/\bmins\b/gi,"minutes"],[/\bhw\b/gi,"homework"],[/\bsx\b/gi,"symptoms"],[/\bappt\b/gi,"appointment"],[/\bmom\b/gi,"mother"],[/\bdad\b/gi,"father"],[/\bbro\b/gi,"brother"],[/\bsis\b/gi,"sister"],[/\bmon\b/gi,"Monday"],[/\btues?\b/gi,"Tuesday"],[/\bwed\b/gi,"Wednesday"],[/\bthu(rs)?\b/gi,"Thursday"],[/\bfri\b/gi,"Friday"],[/\bsat\b/gi,"Saturday"],[/\bsun\b/gi,"Sunday"],[/\bfajr\b/gi,"Fajr"],[/\bdhuhr\b/gi,"Dhuhr"],[/\basr\b/gi,"Asr"],[/\bmaghrib\b/gi,"Maghrib"],[/\bisha\b/gi,"Isha"],[/\ballah\b/gi,"Allah"],[/\bquran\b/gi,"Qur'an"],[/\bramadan\b/gi,"Ramadan"],[/\bi\b/g,"I"],[/~\s?/g,"about "],[/\s&\s/g," and "],[/\b2x\b/gi,"twice"],[/\b3x\b/gi,"three times"],[/\bcouldnt\b/gi,"couldn't"],[/\bdidnt\b/gi,"didn't"],[/\bdont\b/gi,"don't"],[/\bcant\b/gi,"can't"],[/\bwont\b/gi,"won't"],[/\bisnt\b/gi,"isn't"],[/\bwasnt\b/gi,"wasn't"]];
+const PAST = ["went","felt","had","said","got","came","saw","made","took","slept","ate","left","met","began","told","thought","kept","lost","spent","stayed","was","did","drove","forgot","found","gave","heard","ran","sat","wrote","woke"];
+function tidy(t){ let s = " "+t.trim()+" "; ABBR.forEach(([re,to])=>{ s = s.replace(re,to); }); s = s.trim().replace(/\s+/g," ").replace(/\s*\.\s*$/,""); return s; }
+function lowerFirst(s){ return /^[A-Z][a-z]/.test(s) && !/^(I|Fajr|Dhuhr|Asr|Maghrib|Isha|Allah|Qur'an|Ramadan|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|RIDA)\b/.test(s) ? s.charAt(0).toLowerCase()+s.slice(1) : s; }
+/* Polished sentences for the sample lines, standing in for the model; any other line goes through the rules below */
+const POLISH = {
+  "two-chair w/ the critic, harsh at first, softened by the end, teary":"{S} did two-chair work with {p} inner critic in session; the critic's voice was harsh at first and softened by the end, and the exercise brought tears.",
+  "mood better most of wk. 2 rough days tue/wed after argument w/ sister":"{S} reported that {p} mood was better for most of the week, with two harder days (Tuesday and Wednesday) after an argument with {p} sister.",
+  "caught 'it's all my fault' thought in the moment. used RIDA once on her own":"{S} caught the thought \u201cit's all my fault\u201d in the moment and used RIDA once on {p} own.",
+  "praying 4 of 5 most days, fajr hardest":"{S} is praying four of the five daily prayers on most days; Fajr is still the hardest.",
+  "sleep ~7 hrs, appetite back to normal":"{S} reported sleeping about seven hours a night, and {p} appetite is back to normal."
+};
+function jotLines(p, n){
+  return (n.jot||"").split(/\n+/).map(t=>t.trim()).filter(Boolean).map(t=>{
+    const quote = /^["\u201c]/.test(t), text = quote ? t.replace(/^["\u201c]+|["\u201d]+$/g,"").trim() : t;
+    return {kind: quote ? "quote" : "note", text, goal: suggestGoal(text, p), polished: POLISH[t]};
+  });
+}
+/* Interventions in S: a pick-list. Typing suggests TIIP interventions (the plan's first); anything else can be added as typed */
+function ivUsed(n){ return n.ivx || (n.ivx = []); }
+function plannedIv(p){ const out = []; p.plan.goals.forEach(g=>g.tx.forEach(t=>{ if(!out.includes(t)) out.push(t); })); return out; }
+function ivQuickHtml(p, n){ const u = ivUsed(n), left = plannedIv(p).filter(t=>!u.includes(t)); return left.length ? `<span>From ${esc(p.first)}'s plan:</span>${left.map(t=>`<button type="button" class="qchip" data-act="ivAdd" data-v="${esc(t)}" title="${esc(TXEN[t]||"")}">+ ${esc(t)}</button>`).join("")}` : ""; }
+function ivSuggest(p, q){ q = q.toLowerCase(); if(!q) return []; const pl = plannedIv(p), hit = nm => nm.toLowerCase().includes(q) || (TXEN[nm]||"").toLowerCase().includes(q);
+  return [...pl.filter(hit), ...TX.map(x=>x[0]).filter(nm=>!pl.includes(nm) && hit(nm))].slice(0,6); }
+let AC = {items:[], i:0};
+function acPaint(){ document.querySelectorAll("#ivAc .acopt").forEach((b,i)=>{ b.classList.toggle("on", i===AC.i); b.setAttribute("aria-selected", i===AC.i); }); }
+function acShow(p, el){ const box = document.getElementById("ivAc"); if(!box) return; const q = el.value.trim(), pl = plannedIv(p), used = ivUsed(N());
+  const items = ivSuggest(p, q).filter(nm=>!used.includes(nm));
+  if(q && !TX.some(x=>x[0].toLowerCase()===q.toLowerCase()) && !used.some(u=>u.toLowerCase()===q.toLowerCase())) items.push(q);
+  AC = {items, i:0};
+  if(!items.length){ box.hidden = true; box.innerHTML = ""; return; }
+  box.innerHTML = items.map((nm,i)=> TXA[nm]
+    ? `<button type="button" role="option" class="acopt ${i===0?"on":""}" data-act="ivPick" data-v="${esc(nm)}" aria-selected="${i===0}">${esc(nm)}${TXEN[nm]?` <small class="en">${esc(TXEN[nm])}</small>`:""} ${areaTags(TXA[nm])}${pl.includes(nm)?` <small class="muted">in ${esc(p.first)}'s plan</small>`:""}</button>`
+    : `<button type="button" role="option" class="acopt custom ${i===0?"on":""}" data-act="ivPick" data-v="${esc(nm)}" aria-selected="${i===0}">Add “${esc(nm)}” as written</button>`).join("");
+  box.hidden = false; }
+function acHide(){ const box = document.getElementById("ivAc"); if(box){ box.hidden = true; box.innerHTML = ""; } AC = {items:[], i:0}; }
+function ivAddItem(name){ const n = N(), t = (name||"").trim(); if(t && !ivUsed(n).some(u=>u.toLowerCase()===t.toLowerCase())) n.ivx.push(t);
+  acHide(); save(); render(); const el = document.getElementById("ivIn"); if(el){ el.value = ""; el.focus(); } }
+function composeS(p, n){
+  let named = false;
+  const subj = () => { if(!named){ named = true; return p.first; } return cap(p.pr.s); };
+  const fill = s => s.replace(/\{S\}/g, ()=>subj()).replace(/\{p\}/g, p.pr.p);
+  const order = [...p.plan.goals.map(g=>g.k), null], lines = jotLines(p, n);
+  const out = [];
+  let qi = 0, ni = 0;
+  order.forEach(gk=>{
+    const fs = lines.filter(f=>(f.goal||null)===gk);
+    if(!fs.length) return;
+    const sents = fs.map(f=>{
+      if(f.kind==="quote"){
+        const q = f.text.trim().replace(/^["“']+|["”']+$/g,"").replace(/\s*[.]$/,"");
+        const lead = !named ? `{S} said` : ["In {p} words","{S} added","{S} said"][qi++%3];
+        return fill(`${lead}, “${cap(q)}.”`);
+      }
+      if(f.polished) return fill(f.polished);
+      const body = lowerFirst(tidy(f.text)), w = body.split(/\s/)[0].toLowerCase();
+      if(/^[a-z]+ed$/.test(w) || PAST.includes(w)) return fill(`{S} ${body}.`);          /* "skipped class…" → "She skipped class…" */
+      if(/^[a-z]+ing$/.test(w)) return fill(`{S} has been ${body}.`);                    /* "sleeping better" → "She has been sleeping better" */
+      const verb = ["reported","noted"][ni++%2];
+      return fill(`{S} ${verb} ${body}.`);
+    });
+    out.push(sents.join(" ") + (gk ? ` (Goal ${gnum(p,gk)})` : ""));
+  });
+  return out.join(" ");
+}
+function composeA(p, n){
+  const parts = [];
+  const ms = p.measures.filter(m=>n.incl[m.k]);
+  const mtxt = ms.map(m=>{ const s = m.series, a = s[0][1], z = s[s.length-1][1]; let t = `${MEASFULL[m.k] ? `${MEASFULL[m.k]} (${m.k})` : m.k} ${z} (${band(m.k,z).toLowerCase()})`; if(s.length>1){ t += z<a ? `, down from ${a} at ${s[0][2]||"first"}` : z>a ? `, up from ${a} at ${s[0][2]||"first"}` : `, unchanged from ${s[0][2]||"first"}`; } if(m.k==="CORE-10" && a-z>=6) t += ", a reliable improvement"; if(m.k==="CORE-10" && z-a>=6) t += ", a reliable worsening"; return t; });
+  const down = ms.some(m=>{ const s = m.series; return s.length>1 && s[s.length-1][1] < s[0][1]; });
+  if(mtxt.length) parts.push(`${p.first}'s symptoms ${down ? "continue to improve" : "are not yet improving"}: ${mtxt.join("; ")}.`);
+  const by = st => p.plan.goals.filter(g=>n.goals[g.k] && n.goals[g.k].st===st).map(g=>`Goal ${gnum(p,g.k)}`);
+  const pr = by("Progressing"), nc = by("No change"), wo = by("Worse");
+  const gl = [];
+  if(pr.length) gl.push(`progressing on ${joinList(pr)}`);
+  if(nc.length) gl.push(`no change on ${joinList(nc)}`);
+  if(wo.length) gl.push(`worse on ${joinList(wo)}`);
+  if(gl.length) parts.push(`${cap(p.pr.s)} is ${joinList(gl)}.`);
+  const lines = p.plan.goals.map(g=>n.goals[g.k]&&n.goals[g.k].line ? n.goals[g.k].line.replace(/\.$/,"") : null).filter(Boolean);
+  if(lines.length) parts.push(lines.join(". ")+".");
+  if(p.ratings) parts.push(`${cap(p.pr.p)} own goal ratings rose from ${p.ratings.prev.join(", ")} to ${p.ratings.now.join(", ")} out of 10.`);
+  const ph = PHASES.find(x=>x.k===n.phase);
+  parts.push(`Process of change: ${phaseNote(ph.k)}${n.phase!==p.plan.phase ? `, moved from ${phaseNote(p.plan.phase)} this session` : ""}.`);
+  if(n.risk==="none") parts.push("No thoughts of harming self or others reported since the last session.");
+  if(n.risk==="yes" && n.riskLevel) parts.push(`Risk assessed as ${n.riskLevel.toLowerCase()}; see the risk assessment.`);
+  return parts.join(" ");
+}
+
+/* ===================== Completion ===================== */
+function checks(){
+  const p = P(), n = N(), m = [];
+  if(p.mode==="video" && !n.locOk) m.push(["H","Confirm where the patient was during the video session"]);
+  if(p.mode==="video" && !n.ptHome) m.push(["H","Say whether the patient was at home (sets POS 10 or 02)"]);
+  if(!n.attended.length) m.push(["H","Pick who attended"]);
+  if(!(n.jot||"").trim() && !(n.Sedited && n.S.trim())) m.push(["talk", "Write what happened during the session"]);
+  if(!ivUsed(n).length) m.push(["talk","Add the interventions you used"]);
+  const mseGap = MSE_REQ.filter(d=>!(n.mse[d.k]||[]).length);
+  if(mseGap.length) m.push(["seem", `Mental status: ${mseGap.length===MSE_REQ.length ? `all ${MSE_REQ.length} findings` : mseGap.map(d=>d.name.toLowerCase()).join(", ")}`]);
+  if(!n.risk) m.push(["seem","Answer the safety question","sub-safety"]);
+  if(n.risk==="yes" && (!n.riskLevel || !n.riskWhy.trim())) m.push(["seem","Pick a risk level and give the reason","sub-safety"]);
+  const gGap = p.plan.goals.filter(g=>{ const x = n.goals[g.k]||{}; return !x.ok || !x.st; });
+  if(gGap.length) m.push(["goals", `Confirm progress on ${joinList(gGap.map(g=>"Goal "+gnum(p,g.k)))}`]);
+  if(!(p.booking || n.booked) && !n.noBook.trim()) m.push(["next","Book the next session, or say why not"]);
+  const s = {}; ["H","talk","seem","goals","next","review"].forEach(k=>{ s[k] = !m.some(x=>x[0]===k); });
+  return {s, m};
+}
+
+/* ===================== Views ===================== */
+function view(){ const h = (location.hash||"").replace("#",""); return h==="build" ? "build" : "note"; }
+function render(){
+  const ae = document.activeElement, aid = ae && ae.id, sel = ae && "selectionStart" in ae ? [ae.selectionStart, ae.selectionEnd] : null;
+  const v = view();
+  document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current", a.dataset.view===v ? "page" : "false"));
+  document.getElementById("who").value = S.cur;
+  document.getElementById("specToggle").checked = S.spec;
+  document.body.classList.toggle("show-spec", S.spec);
+  const app = document.getElementById("app");
+  app.innerHTML = v==="build" ? buildView() : noteView();
+  renderDock();
+  if(aid){ const el = document.getElementById(aid); if(el){ el.focus({preventScroll:true}); if(sel && "setSelectionRange" in el){ try{ el.setSelectionRange(sel[0], sel[1]); }catch(e){} } } }
+}
+
+function header(p, n){
+  const min = minutes(n), code = cpt(min), c = C();
+  const due = dueAt(p,n), h = hoursLeft(due);
+  const st = n.status==="signed" ? `<span class="pill ok">Signed and locked</span>` : n.status==="cosign" ? `<span class="pill info">Waiting for co-sign</span>` : n.status==="returned" ? `<span class="pill warn">Sent back by ${esc(c.sup)}</span>` : `<span class="pill">Draft</span>`;
+  const late = n.status==="draft"||n.status==="returned" ? (h<0 ? `<span class="pill crit">Past 24 hours</span>` : h<6 ? `<span class="pill warn">Due soon</span>` : "") : "";
+  const editable = n.status==="draft"||n.status==="returned";
+  const timeBlock = (p.mode==="video" && !n.editTimes)
+    ? `${fmtTime(n.start)}–${fmtTime(n.end)} <small>(${min} min)</small> ${editable?`<button class="linkbtn small" data-act="editTimes" type="button">Edit</button>`:""}`
+    : `<span class="timefld"><input class="inp sm" type="time" id="tStart" data-t="start" value="${esc(n.start)}" aria-label="Start time" ${editable?"":"disabled"}> to <input class="inp sm" type="time" id="tEnd" data-t="end" value="${esc(n.end)}" aria-label="End time" ${editable?"":"disabled"}> <small class="num" id="minOut">${min} min</small></span>`;
+  return `<section class="card sess" aria-label="Session details">
+    <div class="sess-top">
+      <div class="who"><h1>${esc(p.name)}</h1><p>${p.age} · ${esc(p.payer)} · ${esc(p.service)} · Progress note</p></div>
+      <span class="pill plain info">Session ${p.session}</span>
+      <span class="pill plain">${p.mode==="video"?"Video":"In person"}</span>
+      ${st}${late}
+    </div>
+    <div class="typerow"><span>This session:</span><div class="seg" role="radiogroup" aria-label="Session type">${TYPES.map(([v,l])=>`<label><input type="radio" name="stype" id="ty-${v}" data-f="type" value="${v}" ${n.type===v?"checked":""} ${editable?"":"disabled"}><span>${l}</span></label>`).join("")}</div></div>
+    <details class="fold sess-more" id="sec-H" ${isOpen("sec-H", !checks().s.H)?"open":""}>
+    <summary><span class="sess-line">
+      <span>${D(p.date).toLocaleDateString("en-US",{weekday:"short", month:"short", day:"numeric"})}, <span id="timeSum">${fmtTime(n.start)}–${fmtTime(n.end)} (${min} min)</span></span><i>·</i>
+      <span>${p.mode==="video" ? `${esc(p.loc)}${n.ptHome==="home"?", at home":n.ptHome==="other"?", not at home":""}` : "Lombard office"}</span><i>·</i>
+      <span><b class="num" id="cptSum">${code.code}</b> · ${pos(p,n)}</span><i>·</i>
+      <span>${esc(p.dx[0])}</span>
+    </span><span id="st-H">${checks().s.H ? "" : `<span class="pill plain warn">${checks().m.filter(x=>x[0]==="H").length} to confirm</span>`}</span><span class="fold-lab" data-show="Details" data-hide="Hide"></span></summary>
+    <div class="fold-b">
+    <dl class="facts">
+      <div><dt>Date and time ${src("appt", p.mode==="video" ? "From the video session" : "Entered for in person")}</dt><dd>${fmtDate(p.date)}<br>${timeBlock}</dd></div>
+      <div><dt>${p.mode==="video" ? "Where the patient is "+src("last","Last confirmed") : "Location "+src("appt","Appointment")}</dt><dd>${p.mode==="video"
+        ? `${esc(p.loc)} <small>(Illinois license)</small><br><label class="chk" for="locOk"><input type="checkbox" id="locOk" data-f="locOk" ${n.locOk?"checked":""} ${editable?"":"disabled"}> Confirmed with ${esc(p.first)} today <span class="req" aria-hidden="true">*</span></label>
+          <div class="seg" role="radiogroup" aria-label="Was ${esc(p.first)} at home?" style="margin-top:6px">${[["home","At home"],["other","Somewhere else"]].map(([v,l])=>`<label><input type="radio" name="ptHome" id="ph-${v}" data-f="ptHome" value="${v}" ${n.ptHome===v?"checked":""} ${editable?"":"disabled"}><span>${l}</span></label>`).join("")}</div>`
+        : `Khalil Center, Lombard office<br><small>Place of service 11 (office)</small>`}</dd></div>
+      <div><dt>Who attended ${src("appt","Appointment")}</dt><dd><div class="chips">${ATTEND.map((a,i)=>`<label class="chip" for="att${i}"><input type="checkbox" id="att${i}" data-f="att" data-v="${a}" ${n.attended.includes(a)?"checked":""} ${editable?"":"disabled"}><span>${a==="Patient"?esc(p.first):a}</span></label>`).join("")}</div></dd></div>
+      <div><dt>Diagnosis ${src("plan",`Treatment plan v${p.plan.version}`)}</dt><dd>${esc(p.dx[0])} <small>${esc(p.dx[1])}</small></dd></div>
+      <div><dt>Billing ${src("appt","Suggested")}</dt><dd><b class="num" id="cptOut">${code.code}</b> · ${pos(p,n)}<br><small id="cptWhy">${esc(code.why+posWhy(p,n))}</small></dd></div>
+      <div><dt>Clinician</dt><dd>${esc(c.name)}${c.intern ? `<br><small>Co-sign: ${esc(c.sup)}, within 3 business days</small>` : ""}</dd></div>
+    </dl>
+    <div class="legend"><span>Filled in for you from:</span>${src("last","Last session")}${src("plan","Treatment plan")}${src("portal","Patient portal")}${src("appt","Appointment and booking")}</div>
+    </div></details>
+    ${spec(`<b>Guided note (Nov 30).</b> Five steps named for the parts of the note (Subjective, Objective, Assessment, Plan, then Review), each with one plain question, a progress bar, and a “Show everything” switch for the full form. Session type sets the emphasis: routine follow-up; crisis session (opens on Objective with the safety questions at the top); plan review (the patient's goal ratings on the Assessment step, plan review pre-selected). The session details fold to one line and open only when something needs confirming.`)}
+    ${spec(`<b>Header (KCEDT-35 §2).</b> All filled in when the clinician presses Start Note. Video times come from the session log and can be edited; in-person times are typed. Minutes set the suggested code: 16–37 → 90832, 38–52 → 90834, 53+ → 90837. For video, the clinician says whether the patient was at home (POS 10) or somewhere else (POS 02); the modifier (95, GT or none) comes from a payer table that billing keeps, one row per payer (decided Nov 30). For video, the patient's location is required each session for licensing (KCEDT-61, KCEDT-109). Diagnosis is read-only here; it changes in the treatment plan.`)}
+  </section>`;
+}
+
+function jotInfo(p, n){
+  const ls = jotLines(p, n); if(!ls.length) return "Nothing written yet.";
+  const q = ls.filter(f=>f.kind==="quote").length;
+  const by = p.plan.goals.map((g,i)=>{ const c = ls.filter(f=>f.goal===g.k).length; return c ? `Goal ${i+1}: ${c}` : null; }).filter(Boolean);
+  const none = ls.filter(f=>!f.goal).length;
+  return [`${ls.length} line${ls.length===1?"":"s"}`, q ? `${q} in quotation marks` : null, by.length ? `ties to ${by.join(", ")}` : null, none ? `${none} not tied to a goal` : null].filter(Boolean).join(" · ");
+}
+/* ---------- guided note: Subjective, Objective, Assessment, Plan, Review ---------- */
+const SOAPNAME = {S:"Subjective", O:"Objective", A:"Assessment", P:"Plan"};
+const STEP_DEF = {
+  talk:  {soap:"S", short:"Subjective", q:p=>"What happened during the session?"},
+  seem:  {soap:"O", short:"Objective",  q:(p,n)=>n && n.type==="crisis" ? "Safety first: any concerns today?" : `How did ${p.pr.s} seem today?`},
+  goals: {soap:"A", short:"Assessment", q:p=>`How are ${p.pr.p} goals going?`},
+  next:  {soap:"P", short:"Plan",       q:p=>"What's next?"},
+  review:{soap:"",  short:"Review",     q:p=>""}
+};
+const TYPES = [["routine","Routine follow-up"],["crisis","Crisis session"],["review","Plan review"]];
+const MIC = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+function stepOrder(n){ return ["talk","seem","goals","next","review"]; }
+function curStep(n){ const o = stepOrder(n), k = n.step==="safety" ? "seem" : n.step; return o.includes(k) ? k : o[0]; }
+function minsLeft(ck){ const k = ck.m.length; return k ? `About ${Math.max(1, Math.ceil(k*0.6))} min left` : "Ready to sign"; }
+function spentText(n){ if(!n.openedAt) return ""; const s = Math.max(0, Math.round((Date.now()-n.openedAt)/1000)); return `${Math.floor(s/60)} min ${s%60} s on this note so far`; }
+const writeup = (p, n) => n.Sedited ? n.S : composeS(p, n);
+const impression = (p, n) => n.Aedited ? n.A : composeA(p, n);
+function goalSugg(p, n, g){ const fs = jotLines(p, n).filter(f=>f.goal===g.k); if(!fs.length) return null;
+  return {st:"Progressing", line: cap(fs.map(f=>f.kind==="quote" ? `said “${f.text}”` : tidy(f.text)).join("; "))}; }
+function focusSugg(p, n){
+  const all = []; p.plan.goals.forEach(g=>g.steps.forEach(s=>all.push({t:s[0], g:g.k, by:s[1]})));
+  let pool = all.filter(x=>x.by >= p.session);
+  if(!pool.length) pool = all.filter(x=>((n.goals[x.g]||{}).st) !== "Progressing");
+  if(!pool.length) pool = all;
+  return pool.sort((a,b)=>a.by-b.by)[0];
+}
+const HW_FROM_TX = {"Thought records (Inkishaf)":["Thought record on 3 days","g2"],"RIDA":["Use RIDA once a day when the critic shows up","g2"],"Two-chair self-critic work":["Write down what the critic says, and one kinder answer","g1"],"Riyadhat by tadrij (small graded steps)":["One planned, valued activity on 4 days","g3"],"Salah, tilawah and dhikr at a sustainable dose":["Pray Fajr on time on 3 days","g3"],"Reconnect with family and community":["One visit or call with family","g3"],"Functional analysis":["Note what happens just before staying in bed","g3"],"Empathic reflection and evocative responding":["Name one feeling each evening","g1"],"Du'a (al-hamm wa al-hazan, du'a of Yunus)":["The du'a for worry and grief after Maghrib","g1"]};
+function hwSuggest(p, n){
+  const ticks = p.hwPortal || {}, out = [];
+  p.last.homework.forEach((h,i)=>{ const pt = ticks[i]; if(!pt || pt.v!=="done") out.push({t:h.t, g:h.g, carry: pt ? "partly" : "not"}); });
+  ivUsed(n).forEach(t=>{ const h = HW_FROM_TX[t]; if(h && !out.some(x=>x.t===h[0])) out.push({t:h[0], g:h[1]}); });
+  (n.hwCustom||[]).forEach(t=>{ if(!out.some(x=>x.t===t.t)) out.push(t); });
+  return out;
+}
+const hwPill = h => h.carry ? ` <span class="pill plain ${h.carry==="not"?"crit":"warn"}">${h.carry==="not"?"Not ticked off":"Partly ticked off"} last week</span>` : "";
+const gk = (p, g) => g ? `<span class="gk">G${gnum(p,g)}</span>` : `<span class="gk none">–</span>`;
+
+function noteView(){
+  const p = P(), n = N();
+  if(!n.openedAt){ n.openedAt = Date.now(); save(); }
+  const locked = !(n.status==="draft" || n.status==="returned");
+  return `${header(p,n)}
+  <div class="layout">
+    <div class="compose">${locked ? lockedCard(p,n) : stepsView(p,n)}</div>
+    ${briefView(p,n)}
+  </div>`;
+}
+function stepsView(p, n){
+  const order = stepOrder(n), cur = curStep(n), ck = checks();
+  const panel = k => stepCard(p, n, k, k==="talk" ? talkPanel(p,n) : k==="seem" ? seemPanel(p,n) : k==="goals" ? goalsPanel(p,n) : k==="next" ? nextPanel(p,n) : reviewPanel(p,n), order);
+  return `<nav class="card stepbar" id="stepbar" aria-label="Steps">${stepBarInner(p, n, order, cur, ck)}</nav>
+    ${S.showAll ? order.map(panel).join("") : panel(cur)}`;
+}
+function stepBarInner(p, n, order, cur, ck){
+  const i = order.indexOf(cur), done = k => k!=="review" && ck.s[k];
+  return `<div class="sb-top"><div class="sb-prog" aria-hidden="true"><i style="width:${S.showAll ? 100 : Math.round(i/(order.length-1)*100)}%"></i></div>
+      <span class="small muted" id="timeLeft">${minsLeft(ck)}</span>
+      <label class="switch small" for="showAll"><input type="checkbox" id="showAll" ${S.showAll?"checked":""}> Show everything</label></div>
+    <ol class="sb-steps">${order.map((k,j)=>`<li><button type="button" class="sb ${k===cur && !S.showAll ? "on" : ""} ${done(k) ? "done" : ""}" data-act="goStep" data-k="${k}" ${k===cur && !S.showAll ? 'aria-current="step"' : ""}><span class="num">${done(k) ? "✓" : j+1}</span><span class="lab">${STEP_DEF[k].short}</span></button></li>`).join("")}</ol>`;
+}
+function stepCard(p, n, k, body, order){
+  const d = STEP_DEF[k], i = order.indexOf(k), prev = order[i-1], nx = order[i+1];
+  return `<section class="card step" id="step-${k}" aria-labelledby="h-${k}">
+    <div class="step-h"><span class="soapl ${d.soap ? "" : "rv"}" aria-hidden="true">${d.soap || "✓"}</span><div><div class="eyebrow">Step ${i+1} of ${order.length}</div><h2 id="h-${k}">${d.soap ? SOAPNAME[d.soap] : "Review and sign"}</h2>${d.q(p, n) ? `<p class="stepq">${esc(d.q(p, n))}</p>` : ""}</div></div>
+    <div class="step-b">${body}</div>
+    ${S.showAll ? "" : `<div class="step-nav">${prev ? `<button type="button" class="btn" data-act="goStep" data-k="${prev}">← Back</button>` : "<span></span>"}${nx ? `<button type="button" class="btn primary" data-act="goStep" data-k="${nx}">${nx==="review" ? "Review the note" : "Next: "+STEP_DEF[nx].short} →</button>` : ""}</div>`}
+  </section>`;
+}
+
+/* step 1 · S */
+function talkPanel(p, n){
+  const dirs = `<ul class="dirs">
+      <li>Write it the way you'd scribble it in the margin. Broken sentences are fine; one thought per line works best.</li>
+      <li>What happened during the session: what ${p.first} brought in, how the week and the homework went, and what came up about ${p.pr.p} goals:${p.plan.goals.map((g,i)=>` <span class="gk">G${i+1}</span> ${esc(g.short.toLowerCase())}`).join(";")}.</li>
+      <li>Use ${p.pr.p} own words as needed, in quotation marks. They stay word for word.</li>
+      <li>The interventions you used and how ${p.pr.s} responded. Pick each one in the list below too, so the note lists it.</li>
+    </ul>`;
+  return `
+    ${fold("fS-dir", !(n.jot||"").trim(), `<span class="peek">Directions: what happened, ${p.pr.p} own words, the interventions you used</span>`, dirs, "mini")}
+    <div class="jotbox">
+      <label class="sr" for="jot">Your notes on what happened during the session</label>
+      <textarea class="inp jot" id="jot" data-t="jot" rows="7" placeholder="e.g.&#10;skipped class 3x this wk, stayed in bed most mornings&#10;&quot;I just couldn't face anyone&quot;&#10;graded steps: planned one short walk a day, she picked after Asr">${esc(n.jot||"")}</textarea>
+      <button type="button" class="mic" data-act="dictate" aria-label="Dictate your notes" title="Dictate">${MIC}</button>
+    </div>
+    <p class="hintline" id="jotInfo">${jotInfo(p, n)}</p>
+    <p class="hintline">Khalil Care writes this up for you. You'll see the paragraph on the review screen.</p>
+    ${spec(`<b>Freestyle notes (Dec 1).</b> One free-text box under “Subjective: What happened during the session?”, with directions above it (folded once something is written): what happened, the patient's own words as needed, and the interventions used and how the patient responded. Each line is read on its own: a line in quotation marks is a quote and stays word for word; every other line is a note. Each line is tied to a treatment plan goal from its words; the goals step shows each goal's lines. <b>Dictation:</b> the microphone fills the box by speech-to-text, through a service covered by a signed BAA (production only; not active in this mockup). The write-up happens automatically and appears on the review screen.`)}
+    <div class="sub">
+      <div class="subq"><h3>Interventions you used <span class="req">*</span></h3></div>
+      <div class="acwrap">
+        <div class="tokbox" id="ivBox">${ivUsed(n).map((t,i)=>`<span class="tok" title="${esc(TXEN[t]||"")}">${esc(t)}${TXEN[t] ? ` <small class="en">${esc(TXEN[t])}</small>` : ""} ${TXA[t] ? areaTags(TXA[t]) : `<small>written in</small>`}<button type="button" class="tokx" data-act="ivDel" data-i="${i}" aria-label="Remove ${esc(t)}">×</button></span>`).join("")}
+          <input id="ivIn" class="tokin" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="ivAc" aria-label="Add an intervention" placeholder="${ivUsed(n).length ? "Add another…" : "Type an intervention, e.g. two-chair or rida"}"></div>
+        <div class="ac" id="ivAc" role="listbox" aria-label="Suggested interventions" hidden></div>
+      </div>
+      <div class="ivquick" id="ivQuick">${ivQuickHtml(p, n)}</div>
+      ${spec(`<b>Interventions (in S, Nov 30).</b> A pick-list, not a narrative. Typing suggests TIIP interventions, ${esc(p.first)}'s planned ones first, each with its areas and English; Enter, Tab or a click adds one as a chip. Something not on the list is added as typed (“written in”). Backspace in the empty box removes the last chip. The plan's interventions not yet used sit under the box for one tap; nothing is copied from the previous session. The note lists them by TIIP area, with English. Replaces the method names in KCEDT-35 §3 item 6.`)}
+    </div>`;
+}
+
+/* step 2 · O · mental status as one sentence, then safety */
+const MSE_NOUN = {psychomotor:"psychomotor activity", affect:"affect", mood:"mood", speech:"speech", process:"thought process", content:"thought content", memory:"memory", judgment:"judgment", insight:"insight", concentration:"concentration", intelligence:"intelligence"};
+function msePhrase(d, vals){
+  const v = vals.map(mseLow), noun = MSE_NOUN[d.k];
+  if(d.k==="orientation") return vals.length===1 && /^A&O/.test(vals[0]) ? "alert and oriented ×3" : `not oriented to ${v.join(", ")}`;
+  if(d.k==="daily") return `daily patterns: ${v.join(", ")}`;
+  if(!noun) return v.join(", ");
+  return vals.length===1 && d.wnl.includes(vals[0]) ? `${v[0]} ${noun}` : `${noun}: ${v.join(", ")}`;
+}
+function mseChanged(p, n, d){ const v = n.mse[d.k]||[], was = p.last.mse[d.k]||[]; return !!n.mseFrom && v.length && JSON.stringify([...v].sort()) !== JSON.stringify([...was].sort()); }
+function mseRow(p, n, d){
+  const det = n.mseDet || (n.mseDet = {}), was = p.last.mse[d.k]||[], cur = n.mse[d.k]||[], all = d.wnl.concat(d.abn);
+  const long = all.length > 8, showAll = !long || isOpen("mse-all-"+d.k, false);
+  const vis = o => showAll || d.wnl.includes(o) || cur.includes(o) || was.includes(o);
+  const hidden = all.filter(o=>!vis(o)).length, abnVis = d.abn.filter(vis), dets = cur.filter(o=>(d.more||[]).includes(o));
+  const chip = (o, i) => `<label class="chip ${was.includes(o)?"was":""}" for="m-${d.k}-${i}"><input type="${d.single?"radio":"checkbox"}" name="m-${d.k}" id="m-${d.k}-${i}" data-f="mse" data-k="${d.k}" data-v="${esc(o)}" ${cur.includes(o)?"checked":""}><span>${esc(o)}${(d.more||[]).includes(o)?`<i class="more" title="InSync asks for more detail">…</i>`:""}</span></label>`;
+  return `<div class="chips">${d.wnl.map((o,i)=>chip(o,i)).join("")}${abnVis.length ? `<span class="msep" aria-hidden="true"></span>` : ""}${d.abn.map((o,i)=>vis(o) ? chip(o, d.wnl.length+i) : "").join("")}
+      ${long ? `<button type="button" class="linkbtn small mmore" data-act="mseAll" data-k="${d.k}">${hidden ? `+ ${hidden} more` : "Fewer"}</button>` : ""}</div>
+    ${dets.map(o=>`<input class="inp sm mdet" id="md-${d.k}-${all.indexOf(o)}" data-t="mseDet" data-k="${d.k}" data-v="${esc(o)}" value="${esc(det[d.k+":"+o]||"")}" placeholder="${esc(o)}: details" aria-label="Details for ${esc(o)}">`).join("")}
+    <p class="small muted">Previous session: ${esc(was.map(mseLow).join(", ")||"not recorded")}</p>`;
+}
+function seemPanel(p, n){
+  const crisis = n.type==="crisis";
+  const mse = `<div class="sub ${crisis ? "" : "first"}" id="sub-mse"><div class="subq"><h3>Mental status</h3></div>${msePanel(p, n)}</div>`;
+  const safe = `<div class="sub ${crisis ? "first" : ""}" id="sub-safety"><div class="subq"><h3>Safety</h3><span class="peek">Asked fresh every session</span></div>${safetyPanel(p, n)}</div>`;
+  return crisis ? safe + mse : mse + safe;
+}
+function msePanel(p, n){
+  const last = p.last, ed = S.mseEdit ? MSE.find(d=>d.k===S.mseEdit) : null, ch = MSE.filter(d=>mseChanged(p,n,d));
+  let first = true;
+  const segs = MSE.map(d=>{ const v = n.mse[d.k]||[]; let label = v.length ? msePhrase(d, v) : `+ ${d.name.toLowerCase()}`; if(first && v.length){ label = cap(label); first = false; }
+    const cls = v.length ? (mseChanged(p,n,d) ? "chg" : "") : (d.optional ? "opt" : "missing");
+    return `<button type="button" class="mw ${cls} ${S.mseEdit===d.k ? "on" : ""}" data-act="mseEdit" data-k="${d.k}" aria-expanded="${S.mseEdit===d.k}" title="${esc(d.name)}${mseChanged(p,n,d) ? ` · was ${esc((last.mse[d.k]||[]).map(mseLow).join(", "))}` : ""}">${esc(label)}</button>`; });
+  return `
+    <p class="lede">${n.mseFrom==="last" ? "Started from the previous session. " : n.mseFrom==="norm" ? "Set to within normal limits. " : ""}Tap anything that was different today.</p>
+    <p class="msesent">${segs.join('<span class="sep">, </span>')}.</p>
+    ${ed ? `<div class="mseed"><div class="mseed-h"><b>${esc(ed.name)}${ed.hint ? ` <small class="muted">(${esc(ed.hint)})</small>` : ""}</b><button type="button" class="btn sm" data-act="mseEdit" data-k="">Done</button></div>${mseRow(p, n, ed)}</div>` : ""}
+    ${ch.length ? `<p class="small chgline">Changed from the previous session: ${ch.map(d=>`${esc(d.name.toLowerCase())} (was ${esc((last.mse[d.k]||[]).map(mseLow).join(", ")||"not recorded")})`).join("; ")}.</p>` : ""}
+    <p class="small"><button type="button" class="linkbtn" data-act="mseLast">Reset to the previous session</button> · <button type="button" class="linkbtn" data-act="mseNorm">All within normal limits</button></p>
+    ${spec(`<b>Mental status (InSync's MSE).</b> InSync's 17 findings and options (Nov 30), shown as one sentence that starts from the previous session. Tapping a phrase opens that finding's options; changed findings are underlined in red and listed, and print with “was …” in the note. Options marked … open a sub-list in InSync; the mockup gives a details box (<b>Americloud to pull the sub-lists</b>). Daily patterns is optional; the other 16 are needed to sign.`)}
+    <div class="sub">
+      ${fold("fO-obs", !!n.obs.trim(), `<h3>Anything else you noticed</h3><span class="peek">Optional</span>`, `<label class="sr" for="obs">Other observations</label><textarea class="inp" id="obs" data-t="obs" rows="2" placeholder="e.g. tearful when talking about…, brightened when…">${esc(n.obs)}</textarea>`)}
+    </div>`;
+}
+
+/* step 2 · O · safety (part of Objective) */
+function safetyPanel(p, n){
+  return `
+    ${n.type==="crisis" ? `<div class="alert crit">Crisis session: the safety questions come first. Moderate or High risk opens the safety plan after signing.</div>` : ""}
+    <div class="risk">
+      <p class="riskq">Since the last session, any thoughts of hurting ${p.pr.o}self or others? <span class="req">*</span></p>
+      <div class="bigradio" role="radiogroup" aria-label="Risk">
+        <label><input type="radio" name="risk" id="riskNone" data-f="risk" value="none" ${n.risk==="none"?"checked":""}><span>None reported</span></label>
+        <label><input type="radio" name="risk" id="riskYes" data-f="risk" value="yes" ${n.risk==="yes"?"checked":""}><span>Yes</span></label>
+      </div>
+      ${n.risk==="yes" ? riskBox(p,n) : ""}
+    </div>
+    ${spec(`<b>Safety (required, KCEDT-35 §7).</b> Asked fresh every session, never carried forward. “Yes” opens the Columbia-Suicide Severity Rating Scale (C-SSRS) screener, word for word in production, plus harm to others; level and reason are required. Moderate or High opens the safety plan after signing and tells the supervisor (interns) or the clinical director the same day. Part of the Objective step, below mental status; in a crisis session the note opens on Objective with safety at the top.`)}`;
+}
+
+/* step 3 · A · goals, suggested then confirmed */
+function goalCard(p, n, g, i, lines){
+  const st = n.goals[g.k] || (n.goals[g.k] = {st:null, line:"", ok:false}), said = lines.filter(f=>f.goal===g.k), sg = goalSugg(p, n, g);
+  const editing = S.goalEdit[g.k] || (!st.ok && !sg);
+  const body = editing
+    ? `<div class="gp-row"><div class="seg" role="radiogroup" aria-label="Progress on goal ${i+1}">${["Progressing","No change","Worse"].map(v=>`<label><input type="radio" name="gs${g.k}" id="gs${g.k}${v.replace(" ","")}" data-f="gst" data-k="${g.k}" value="${v}" ${st.st===v?"checked":""}><span>${v}</span></label>`).join("")}</div>
+        ${S.goalEdit[g.k] ? `<button type="button" class="btn sm" data-act="goalDone" data-k="${g.k}">Done</button>` : ""}</div>
+       <div class="gp-row"><input class="inp sm" id="gl${g.k}" data-t="gline" data-k="${g.k}" value="${esc(st.line)}" placeholder="One line on why (optional)" aria-label="One line on goal ${i+1}"></div>`
+    : st.ok
+      ? `<div class="conf ok"><span class="ck" aria-hidden="true">✓</span><span><b>${esc(st.st)}</b>${st.line ? ` · ${esc(st.line)}` : ""}</span><button type="button" class="linkbtn small" data-act="goalChange" data-k="${g.k}">Change</button></div>`
+      : `<div class="conf sug"><span><span class="eyebrow">Suggested from your notes</span><span><b>${sg.st}</b> · ${esc(sg.line)}</span></span><span class="acts"><button type="button" class="btn sm primary" data-act="goalOk" data-k="${g.k}">Looks right</button><button type="button" class="btn sm" data-act="goalChange" data-k="${g.k}">Change</button></span></div>`;
+  return `<div class="gp">
+    <div class="gp-h"><span class="gk">G${i+1}</span><q>${esc(g.goal)}</q> ${areaTags(g.areas)}</div>
+    ${said.length ? `<div class="said"><span class="eyebrow">From today's notes</span>${said.map(f=>`<span>${f.kind==="quote" ? `“${esc(f.text)}”` : esc(tidy(f.text))}</span>`).join("")}</div>` : ""}
+    ${body}
+    <div class="gp-row"><span class="faint small">Previous session: ${esc(p.last.goals[g.k])}</span>${fold("fA-steps-"+g.k, false, `Steps (${g.steps.length})`, `<ol class="steps">${g.steps.map(s=>`<li>${esc(s[0])} <span class="faint">· by session ${s[1]}</span></li>`).join("")}</ol>`, "mini")}</div>
+  </div>`;
+}
+function goalsPanel(p, n){
+  const lines = jotLines(p, n), pend = p.plan.goals.filter(g=>!(n.goals[g.k]||{}).ok && goalSugg(p,n,g) && !S.goalEdit[g.k]);
+  const phName = k => PHASES.find(x=>x.k===k).name;
+  const scores = p.measures.map(m=>{ const s = m.series, z = s[s.length-1], a = s[0], d = s.length>1 ? z[1]-a[1] : null;
+    const rc = m.k==="CORE-10" && s.length>1 ? (a[1]-z[1]>=6 ? ", reliable improvement" : z[1]-a[1]>=6 ? ", reliable worsening" : "") : "";
+    return `<span><b>${m.k}</b> ${z[1]} (${band(m.k,z[1]).toLowerCase()}${d!=null ? `, ${d<0?"↓":d>0?"↑":"±"}${Math.abs(d)} since ${esc(s[0][2]||"first")}` : ""}${rc})</span>`; }).join("");
+  return `
+    ${pend.length ? `<div class="acceptbar"><span>${pend.length} goal${pend.length===1?"":"s"} filled in from your notes.</span><button type="button" class="btn sm primary" data-act="acceptAll" data-k="goals">Accept all</button></div>` : ""}
+    ${n.type==="review" && p.ratings ? `<div class="sub first"><div class="subq"><h3>${esc(p.first)}'s own ratings</h3><span class="muted small">${fmtShort(p.ratings.date)}, ${esc(p.ratings.why)}</span></div><div class="ratings">${p.plan.goals.map((g,i)=>`<div class="rate"><span class="gk">G${i+1}</span> <b class="num">${p.ratings.now[i]}</b><span class="muted">/10 · was ${p.ratings.prev[i]}</span><div class="bar"><i style="width:${p.ratings.now[i]*10}%"></i></div></div>`).join("")}</div></div>` : ""}
+    <p class="scoreline"><span class="muted">This week's scores:</span>${scores}<button type="button" class="linkbtn small" data-act="briefShow">Trends</button></p>
+    ${p.plan.goals.map((g,i)=>goalCard(p, n, g, i, lines)).join("")}
+    ${spec(`<b>Goal progress (required).</b> Each goal arrives filled in from today's notes (Progressing plus the lines tied to it) with Looks right / Change; “Accept all” confirms every suggestion. A goal with nothing in the notes asks for Progressing / No change / Worse. The line is optional. In a plan review session the patient's own 0–10 ratings show here. All portal scores go in the note; trends are in Before you start.`)}
+    <div class="sub">
+      ${fold("fA-phase", n.phase!==p.plan.phase, `<h3>Process of change</h3><span class="peek">${esc(phaseNote(n.phase))}${n.phase===p.plan.phase ? ", same as the plan" : ` <b style="color:var(--accent)">(plan: ${esc(phName(p.plan.phase))})</b>`}</span><span class="fold-lab" data-show="Change" data-hide="Hide"></span>`, `
+      <div class="phases" role="radiogroup" aria-label="Phase of the process of change">${PHASES.map(ph=>`<label class="phase" for="ph-${ph.k}"><input type="radio" name="phase" id="ph-${ph.k}" data-f="phase" value="${ph.k}" ${n.phase===ph.k?"checked":""}><span><b>${ph.name}</b><small>${ph.gloss} · ${ph.pt} (${ph.ptEn})</small></span>${p.plan.phase===ph.k?`<i class="was">In plan</i>`:""}</label>`).join("")}</div>
+      ${n.phase!==p.plan.phase ? `<p class="small" style="margin-top:8px;color:var(--accent)">Moving to ${phName(n.phase)} will ask you to update the treatment plan after signing.</p>` : ""}`)}
+    </div>
+    <div class="sub">
+      <div class="subq"><h3>Impression</h3><span class="muted small">${n.Aedited ? "In your words" : "Drafted for you from the scores, goals, phase and safety answer"}</span></div>
+      ${S.editA || n.Aedited
+        ? `<label class="sr" for="aText">Clinical impression</label><textarea class="inp prose" id="aText" data-t="A" rows="5">${esc(impression(p, n))}</textarea><div><button type="button" class="linkbtn small" data-act="useDraft">Use the draft instead</button></div>`
+        : `<div class="draftbox" id="aDraft">${esc(composeA(p, n))}</div><div><button type="button" class="btn sm" data-act="editA">Edit</button></div>`}
+    </div>`;
+}
+
+/* step 4 · P · what's next */
+function nextPanel(p, n){
+  const next = p.booking || n.booked || null, fs = focusSugg(p, n), hs = hwSuggest(p, n), top = hs.slice(0,3);
+  const focusSet = n.focusOk || n.focus.length || n.focusNote.trim();
+  const pend = (!focusSet && !S.focusEdit ? 1 : 0) + (!n.hwOk && !S.hwEdit ? 1 : 0);
+  const focusOpts = []; p.plan.goals.forEach(g=>g.steps.forEach(s=>focusOpts.push({g:g.k, t:s[0]})));
+  const pcOpts = [["none","No changes"],["update","Update the plan after signing"],["review","Start the plan review after signing"]];
+  return `
+    ${pend ? `<div class="acceptbar"><span>Focus and homework are filled in from the plan and today's interventions.</span><button type="button" class="btn sm primary" data-act="acceptAll" data-k="next">Accept all</button></div>` : ""}
+    <div class="sub first">
+      <div class="subq"><h3>Next session <span class="req">*</span></h3></div>
+      ${next ? `<div class="nextcard">
+          <div class="cal" aria-hidden="true"><i>${D(next.date).toLocaleDateString("en-US",{month:"short"})}</i><b>${D(next.date).getDate()}</b></div>
+          <div class="info"><b>${fmtDate(next.date)} · ${fmtTime(next.time)}</b><p>${next.mode==="video"?"Video":"In person"} · Session ${p.session+1} of about ${p.plan.sessions} · ${esc(p.plan.freq)}</p><p>${esc(next.how)}</p></div>
+          ${n.booked ? `<button type="button" class="btn sm ghost" data-act="unbook">Change</button>` : ""}
+        </div>`
+      : `<div class="nextcard" style="border-style:dashed">
+          <div class="info"><b>Nothing booked yet</b><p>The plan says ${esc(p.plan.freq.toLowerCase())}, so ${fmtDate(addDaysISO(p.date,7))} is suggested.</p></div>
+          <div class="booker"><label class="sr" for="bDate">Date</label><input class="inp sm" type="date" id="bDate" data-t="bookDate" value="${esc(n.book.date)}"><label class="sr" for="bTime">Time</label><input class="inp sm" type="time" id="bTime" data-t="bookTime" value="${esc(n.book.time)}"><button type="button" class="btn sm primary" data-act="book">Book it</button></div>
+        </div>
+        <label class="sr" for="noBook">Reason for not booking</label>
+        <input class="inp sm" id="noBook" data-t="noBook" value="${esc(n.noBook)}" placeholder="Or say why not, e.g. ${esc(p.first)} will book after checking her exam schedule">`}
+    </div>
+    ${p.plan.talk ? `<div class="banner portal"><div class="body"><b>${esc(p.first)} asked to talk about Goal ${gnum(p,p.plan.talk.goal)}</b><q>${esc(p.plan.talk.text)}</q>
+      <label class="chk" for="talkDone"><input type="checkbox" id="talkDone" data-f="talkDone" ${n.talkDone?"checked":""}> Discussed in this session</label></div></div>` : ""}
+    <div class="sub">
+      <div class="subq"><h3>Focus for next session</h3><span class="muted small">Optional</span></div>
+      ${S.focusEdit
+        ? `<div class="list">${focusOpts.map((f,i)=>`<label class="chk" for="fo${i}"><input type="checkbox" id="fo${i}" data-f="focus" data-v="${esc(f.t)}" ${n.focus.includes(f.t)?"checked":""}>${gk(p,f.g)}<span>${esc(f.t)}</span></label>`).join("")}</div>
+           <label class="sr" for="focusNote">Other focus</label><input class="inp sm" id="focusNote" data-t="focusNote" value="${esc(n.focusNote)}" placeholder="Anything else to pick up next time">
+           <div><button type="button" class="btn sm" data-act="focusDone">Done</button></div>`
+        : focusSet
+          ? `<div class="conf ok"><span class="ck" aria-hidden="true">✓</span><span>${esc(n.focus.concat(n.focusNote.trim()?[n.focusNote.trim()]:[]).join("; ")) || "No focus set"}</span><button type="button" class="linkbtn small" data-act="focusChange">Change</button></div>`
+          : `<div class="conf sug"><span><span class="eyebrow">${fs.by >= p.session ? "Next goal step due" : "A goal step to keep working on"}</span><span>${gk(p,fs.g)} ${esc(fs.t)} <span class="faint">· by session ${fs.by}</span></span></span><span class="acts"><button type="button" class="btn sm primary" data-act="focusOk">Looks right</button><button type="button" class="btn sm" data-act="focusChange">Change</button></span></div>`}
+    </div>
+    <div class="sub">
+      <div class="subq"><h3>Homework</h3><span class="muted small">Shows in ${esc(p.first)}'s portal after you sign</span></div>
+      ${S.hwEdit
+        ? `<div class="list">${hs.map((h,i)=>`<label class="chk" for="hn${i}"><input type="checkbox" id="hn${i}" data-f="hwNext" data-v="${esc(h.t)}" data-g="${h.g||""}" ${n.hwNext.some(x=>x.t===h.t)?"checked":""}>${gk(p,h.g)}<span>${esc(h.t)}${hwPill(h)}</span></label>`).join("")}</div>
+           <div class="addfrag"><input class="inp sm" id="newHw" placeholder="Write your own" aria-label="New homework"><button type="button" class="btn sm" data-act="addHw">Add</button></div>
+           <div><button type="button" class="btn sm" data-act="hwDone">Done</button></div>`
+        : n.hwOk
+          ? `<div class="conf ok"><span class="ck" aria-hidden="true">✓</span><span>${n.hwNext.length ? n.hwNext.map(h=>esc(h.t)).join("; ") : "No homework this week"}</span><button type="button" class="linkbtn small" data-act="hwChange">Change</button></div>`
+          : `<div class="conf sug"><span><span class="eyebrow">Suggested: unfinished from last week, and from today's interventions</span>${top.map(h=>`<span>${gk(p,h.g)} ${esc(h.t)}${hwPill(h)}</span>`).join("") || "<span>Nothing to suggest</span>"}</span><span class="acts"><button type="button" class="btn sm primary" data-act="hwOk">Looks right</button><button type="button" class="btn sm" data-act="hwChange">Change</button></span></div>`}
+    </div>
+    <div class="sub">
+      ${fold("fP-plan", false, `<h3>The treatment plan</h3><span class="peek">${pcOpts.find(o=>o[0]===n.planChange)[1]}</span><span class="fold-lab" data-show="Change" data-hide="Hide"></span>`, `
+      <div class="radios">${pcOpts.map(([v,l])=>`<label class="chk" for="pc-${v}"><input type="radio" name="pc" id="pc-${v}" data-f="planChange" value="${v}" ${n.planChange===v?"checked":""}> ${l}${v==="review"&&p.plan.reviewDue?` <span class="pill warn">Due</span>`:""}</label>`).join("")}</div>`)}
+    </div>
+    ${spec(`<b>What's next.</b> The next session (booked, booked here, or a reason) is required. Focus arrives as the next goal step due; homework as last week's items the patient didn't tick off in the portal plus one per intervention used; both use Looks right / Change, and “Accept all” confirms them together. Homework goes to the patient's portal on signing; the note stays hidden (KCEDT-35 §6). The patient's “I'd like to talk about this” request shows here and in Before you start (optional to mark).`)}`;
+}
+
+/* step 5 · review and sign */
+function reviewPanel(p, n){
+  const ck = checks(), c = C();
+  const where = k => k==="H" ? "Session details" : STEP_DEF[k] ? STEP_DEF[k].short : k;
+  return `
+    ${ck.m.length
+      ? `<div class="missbox"><b>Still needed before you can sign</b><ul>${ck.m.map(([k,t,sub])=>`<li><button type="button" class="linkbtn" data-act="goStep" data-k="${k}"${sub ? ` data-sub="${sub}"` : ""}>${esc(where(k))}</button> · ${esc(t)}</li>`).join("")}</ul></div>`
+      : `<div class="readybox"><b>Everything's in.</b> Read the note over, then sign.</div>`}
+    <div class="subq"><h3>What ${esc(p.first)} said, written up</h3>${S.editS || n.Sedited ? "" : `<button type="button" class="btn sm" data-act="editS">Edit</button>`}</div>
+    ${S.editS || n.Sedited
+      ? `<label class="sr" for="sText">Subjective write-up</label><textarea class="inp prose" id="sText" data-t="S" rows="6">${esc(writeup(p, n))}</textarea>
+         ${n.Sedited && n.Sjot !== n.jot ? `<div class="confirm">Your notes changed since you edited this. <button type="button" class="btn sm" data-act="rewriteS">Rewrite from my notes</button></div>` : ""}`
+      : `<p class="small muted">Written from your notes. It's in the note below.</p>`}
+    <div class="reviewdoc" id="reviewDoc">${docPane(p, n)}</div>
+    <div class="signrow"><button type="button" class="btn primary big" data-act="sign">${c.intern ? `Sign and send to ${esc(c.sup)}` : "Sign and lock"}</button><span class="small muted" id="spent">${spentText(n)}</span></div>
+    ${spec(`<b>Review and sign.</b> The full note as it will be saved, with anything still missing listed and linked to its step. The write-up is generated from the notes; Edit makes it the clinician's text (and offers “Rewrite from my notes” if the notes change later). Signing locks the note within 24 hours (KCEDT-35 §5); interns' notes go for co-sign.`)}`;
+}
+
+/* before you start: what changed since the previous session */
+function briefView(p, n){
+  const ticks = p.hwPortal || {}, last = p.last, pl = p.plan;
+  const rows = p.measures.map(m=>{ const s = m.series, z = s[s.length-1], a = s[0], d = s.length>1 ? z[1]-a[1] : null;
+    const rc = m.k==="CORE-10" && s.length>1 && a[1]-z[1]>=6 ? `<span class="pill ok">Reliable improvement</span>` : "";
+    return `<div class="bmz"><div class="score num">${z[1]}</div><div><b>${m.k}</b> <span class="muted">${WHAT[m.k]}</span> ${rc}<div class="meta">${band(m.k,z[1])} · ${fmtShort(z[0])}${d!=null ? ` · ${d<0?"↓":d>0?"↑":"±"}${Math.abs(d)} since ${esc(s[0][2]||"first")}` : ""}</div></div>${spark(m)}</div>`; }).join("");
+  return `<aside class="side brief ${S.briefOpen ? "open" : ""}" id="brief" aria-label="Before you start"><div class="card">
+    <button type="button" class="brief-t" data-act="brief" aria-expanded="${!!S.briefOpen}"><span><b>Before you start</b><small>Scores, last week's homework, the previous session and the plan</small></span>${CHEV}</button>
+    <div class="brief-h"><h3>Before you start</h3><p class="small muted">What's new since the previous session</p></div>
+    <div class="brief-b">
+      <div class="bb"><div class="eyebrow">Scores from the portal</div>${rows}</div>
+      ${p.ratings ? `<div class="bb"><div class="eyebrow">${esc(p.first)}'s goal ratings · ${fmtShort(p.ratings.date)}</div><p class="small">${p.plan.goals.map((g,i)=>`Goal ${i+1}: <b>${p.ratings.now[i]}</b>/10 (was ${p.ratings.prev[i]})`).join(" · ")}</p></div>` : ""}
+      <div class="bb"><div class="eyebrow">Homework from the previous session</div>${last.homework.map((h,i)=>{ const t = ticks[i]; return `<div class="bhw">${gk(p,h.g)}<span>${esc(glossText(h.t))}</span><span class="st">${t ? `<span class="pill plain ${t.v==="done"?"ok":"warn"}">${esc(cap(t.t))}</span>` : `<span class="pill plain">Not ticked off</span>`}</span></div>`; }).join("")}</div>
+      <div class="bb"><div class="eyebrow">Previous session · ${fmtShort(last.date)}</div><p class="small">Planned for today: ${esc(last.next)}</p>${fold("fB-last", false, "Open the previous note", lastPane(p), "mini")}</div>
+      <div class="bb"><div class="eyebrow">Treatment plan · v${pl.version}</div><p class="small">${esc(phaseNote(pl.phase))} · ${esc(pl.freq)}</p>${pl.reviewDue ? `<p class="small"><span class="pill warn">Review due</span> ${esc(pl.reviewDue)}</p>` : ""}${fold("fB-plan", false, "Open the plan", planPane(p), "mini")}</div>
+      ${pl.talk ? `<div class="bb"><div class="eyebrow">${esc(p.first)} asked to talk about Goal ${gnum(p,pl.talk.goal)}</div><p class="small"><q>${esc(pl.talk.text)}</q> ${n.talkDone ? `<span class="pill plain ok">Discussed</span>` : ""}</p></div>` : ""}
+      ${spec(`<b>Before you start (Nov 30).</b> Everything that is reference rather than input: portal scores with trends, the patient's goal ratings, last week's homework with portal ticks, what the previous session planned, the plan's phase and review date, and any “I'd like to talk about this” request. Beside the steps on wide screens; a folded card above them on phones. The source tags that used to sit in the form are gone; this panel is where pulled-in information lives.`)}
+    </div></div></aside>`;
+}
+
+function riskBox(p, n){
+  const lvl = n.riskLevel, notify = C().intern ? C().sup+" (supervisor)" : "the clinical director";
+  return `<div class="riskbox">
+    <div class="eyebrow" style="color:var(--crit)">Columbia screener (C-SSRS)</div>
+    ${CSSRS.map((q,i)=>`<div class="q"><span>${i+1}. ${esc(q)} <span class="faint small">(exact Columbia wording in production)</span></span><div class="seg">${["No","Yes"].map(v=>`<label><input type="radio" name="cs${i}" id="cs${i}${v}" data-f="cssrs" data-i="${i}" value="${v}" ${n.cssrs[i]===v?"checked":""}><span>${v}</span></label>`).join("")}</div></div>`).join("")}
+    <div class="q"><span>Thoughts of harming someone else</span><div class="seg">${["No","Yes"].map(v=>`<label><input type="radio" name="oth" id="oth${v}" data-f="others" value="${v}" ${n.others===v?"checked":""}><span>${v}</span></label>`).join("")}</div></div>
+    <div><div class="subh" style="margin-top:0">Risk level <span class="req">*</span></div>
+      <div class="seg">${["Low","Moderate","High"].map(v=>`<label><input type="radio" name="rl" id="rl${v}" data-f="riskLevel" value="${v}" ${lvl===v?"checked":""}><span>${v}</span></label>`).join("")}</div></div>
+    <label class="sr" for="riskWhy">Reason for the risk level</label>
+    <textarea class="inp" id="riskWhy" data-t="riskWhy" rows="2" placeholder="Why this level (required)">${esc(n.riskWhy)}</textarea>
+    ${lvl==="Moderate"||lvl==="High" ? `<div class="alert crit"><b>After you sign:</b> the safety plan opens to make with ${esc(p.first)} (warning signs, coping steps, people and places, who to call including 988, making means safe), and ${esc(notify)} is told today.</div>` : ""}
+  </div>`;
+}
+
+function spark(m){
+  const s = m.series, W = 128, H = 40, max = MAXS[m.k], pad = 4;
+  const x = i => s.length===1 ? W/2 : pad + i*(W-2*pad)/(s.length-1);
+  const y = v => H-pad - (v/max)*(H-2*pad);
+  const pts = s.map((d,i)=>`${x(i).toFixed(1)},${y(d[1]).toFixed(1)}`).join(" ");
+  const area = `${x(0).toFixed(1)},${H-pad} ${pts} ${x(s.length-1).toFixed(1)},${H-pad}`;
+  const lz = s.length-1;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${m.k} trend: ${s.map(d=>d[1]).join(", ")}">
+    <line x1="${pad}" x2="${W-pad}" y1="${H-pad}" y2="${H-pad}" stroke="var(--line)" stroke-width="1"/>
+    <polygon points="${area}" fill="var(--portal-soft)"/>
+    <polyline points="${pts}" fill="none" stroke="var(--portal)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    ${s.map((d,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(d[1]).toFixed(1)}" r="${i===lz?3.6:2}" fill="${i===lz?"var(--portal)":"var(--surface)"}" stroke="var(--portal)" stroke-width="1.4"/>`).join("")}
+  </svg>`;
+}
+function lockedCard(p, n){
+  const c = C();
+  const when = n.signedAt ? fmtDT(new Date(n.signedAt)) : "";
+  if(n.status==="cosign"){
+    return `<section class="card locked">
+      <div class="row"><span class="pill info">Waiting for co-sign</span><h2>Sent to ${esc(c.sup)}</h2></div>
+      ${finishLine(n)}
+      <p class="muted">Signed by ${esc(c.name)} on ${when}. It is final once ${esc(c.sup)} co-signs, due by ${fmtDT(businessDays(new Date(n.signedAt), 3)).replace(/,\s[\d:]+\s[AP]M$/,"")} (3 business days). The note is locked for ${esc(c.short)} meanwhile.</p>
+      <div class="card" style="padding:14px 16px;box-shadow:none;background:var(--sunk)">
+        <div class="eyebrow">Try the supervisor's side</div>
+        <div class="row" style="margin-top:8px"><button type="button" class="btn primary" data-act="cosign">Co-sign as ${esc(c.sup)}</button></div>
+        <label class="sr" for="backNote">Comment for ${esc(c.short)}</label>
+        <textarea class="inp" id="backNote" rows="2" placeholder="Or send it back with a comment, e.g. Add the reason for the risk level" style="margin-top:8px"></textarea>
+        <div class="row" style="margin-top:8px"><button type="button" class="btn" data-act="sendBack">Send back with comment</button></div>
+      </div>
+      ${spec(`<b>Co-sign (KCEDT-35 §5).</b> Interns' and pre-licensed clinicians' notes go to the supervisor's queue and are final only when co-signed, within 3 business days. A note sent back returns to the clinician's queue with the comment. Late co-signs show on the compliance dashboard.`)}
+    </section>`;
+  }
+  const after = n.planChange==="review" ? `<button type="button" class="btn primary" data-act="toast" data-msg="In Khalil Care this opens the plan review screen (KCEDT-110 §8).">Start the plan review</button>` : n.planChange==="update" ? `<button type="button" class="btn primary" data-act="toast" data-msg="In Khalil Care this opens the treatment plan editor.">Update the treatment plan</button>` : "";
+  const safety = n.risk==="yes" && (n.riskLevel==="Moderate"||n.riskLevel==="High") ? `<button type="button" class="btn" data-act="toast" data-msg="In Khalil Care this opens the safety plan to complete with the patient.">Open the safety plan</button>` : "";
+  return `<section class="card locked">
+    <div class="row"><span class="pill ok">Signed and locked</span><h2>${n.cosignedAt ? `Co-signed by ${esc(c.sup)}` : `Signed by ${esc(c.short)}`}</h2></div>
+    <p class="muted">${n.cosignedAt ? `Signed by ${esc(c.name)}; co-signed ${fmtDT(new Date(n.cosignedAt))}.` : `Signed ${when}.`} The note can't be changed now. Anything you add goes in a dated, signed addendum; the original stays as it was.</p>
+    ${finishLine(n)}
+    ${n.hwNext.length ? `<p class="small">${src("portal","Portal")} ${n.hwNext.length} homework item${n.hwNext.length===1?"":"s"} now show${n.hwNext.length===1?"s":""} in ${esc(p.first)}'s portal to tick off: ${esc(n.hwNext.map(h=>h.t).join("; "))}.</p>` : ""}
+    ${after||safety ? `<div class="row">${after}${safety}</div>` : ""}
+    <label class="subh" for="addText" style="margin:6px 0 0">Add an addendum</label>
+    <textarea class="inp" id="addText" rows="3" placeholder="e.g. Aisha called on Dec 3 to say…"></textarea>
+    <div class="row"><button type="button" class="btn" data-act="addendum">Sign addendum</button><button type="button" class="linkbtn small" data-act="unlock" style="margin-left:auto">Back to the draft (mockup only)</button></div>
+    ${spec(`<b>Signing (KCEDT-35 §5).</b> Signed within 24 hours. Signing locks the note; later changes are addenda, dated and signed. At 24 hours an unsigned note turns red on the clinician home and the compliance dashboard; at 72 hours the clinical director is told. Claims go out without waiting for the note (KCEDT-48).`)}
+  </section>`;
+}
+
+function blank(t){ return `<span class="blank">${t||"Not written yet"}</span>`; }
+function docPane(p, n){
+  const c = C(), min = minutes(n), code = cpt(min), last = p.last;
+  const mseLine = MSE.map(d=>{ const v = n.mse[d.k]||[]; if(!v.length) return null; const was = last.mse[d.k]||[]; const ch = n.mseFrom && JSON.stringify([...v].sort())!==JSON.stringify([...was].sort()); const dt = n.mseDet||{}; return `${d.name}: ${esc(v.map(o=>mseNote(o)+(dt[d.k+":"+o] && dt[d.k+":"+o].trim() ? ` (${dt[d.k+":"+o].trim()})` : "")).join(", "))}${ch?` <span class="chg">(was ${esc(was.map(mseNote).join(", ")||"not recorded")})</span>`:""}.`; }).filter(Boolean);
+  const next = p.booking || n.booked;
+  const risk = n.risk==="none" ? "Denied thoughts of harming self or others since the last session." : n.risk==="yes" ? `Risk reported. Columbia-Suicide Severity Rating Scale (C-SSRS) screener: ${CSSRS.map((q,i)=>n.cssrs[i]==="Yes"?`item ${i+1} yes`:null).filter(Boolean).join(", ")||"all items no"}. Harm to others: ${n.others||"not answered"}. Level: ${n.riskLevel||"not set"}.${n.riskWhy?" "+esc(n.riskWhy):""}` : null;
+  const sig = n.status==="signed" ? `Electronically signed by ${esc(c.name)}, ${fmtDT(new Date(n.signedAt))}.${n.cosignedAt?` Co-signed by ${esc(c.sup)}, ${fmtDT(new Date(n.cosignedAt))}.`:""}` : n.status==="cosign" ? `Signed by ${esc(c.name)}, ${fmtDT(new Date(n.signedAt))}. Awaiting co-sign by ${esc(c.sup)}.` : `Draft. Not signed. Sign by ${fmtDT(dueAt(p,n))}.`;
+  return `<article class="doc" aria-label="The note as it will be saved">
+    <div class="eyebrow">Progress note · as it will be saved</div>
+    <h4>${esc(p.name)} · Session ${p.session}</h4>
+    <dl class="dmeta">
+      <dt>Date</dt><dd>${fmtDate(p.date)}, ${fmtTime(n.start)}–${fmtTime(n.end)} (${min} min)</dd>
+      <dt>Format</dt><dd>${p.mode==="video" ? `Video; patient in ${esc(p.loc)}${n.locOk?" (confirmed)":" <span class='chg'>(not confirmed)</span>"}${n.ptHome==="home"?", at home":n.ptHome==="other"?", not at home":""}` : "In person, office"}</dd>
+      <dt>Attended</dt><dd>${esc(n.attended.map(a=>a==="Patient"?p.first:a).join(", ")||"—")}</dd>
+      <dt>Diagnosis</dt><dd>${esc(p.dx[0])} ${esc(p.dx[1])}</dd>
+      <dt>Billing</dt><dd>${code.code==="—" ? esc(code.why) : `${code.code} (psychotherapy, ${code.why.toLowerCase()})`}; ${posNote(p,n)}</dd>
+      <dt>Clinician</dt><dd>${esc(c.name)}</dd>
+    </dl>
+    <section><h5><i>S</i> Subjective</h5>${writeup(p,n).trim() ? `<p>${esc(writeup(p,n))}</p>` : `<p>${blank()}</p>`}
+      <p><b>Interventions:</b> ${ivUsed(n).length ? AREAS.map(a=>({a, its:ivUsed(n).filter(t=>TXA[t] && TXA[t][0]===a.k)})).filter(x=>x.its.length).map(x=>`${esc(areaNote(x.a.k))}: ${esc(x.its.map(txNote).join("; "))}`).concat(ivUsed(n).some(t=>!TXA[t]) ? [`Other (written in): ${esc(ivUsed(n).filter(t=>!TXA[t]).join("; "))}`] : []).join(". ")+"." : blank("None added")}</p></section>
+    <section><h5><i>O</i> Objective</h5>
+      <p>${mseLine.length ? mseLine.join(" ") : blank("Mental status not recorded")}</p>
+      <p><b>Risk:</b> ${risk || blank("Not answered")}</p>
+      ${n.obs.trim() ? `<p><b>Observed:</b> ${esc(n.obs)}</p>` : ""}
+    </section>
+    <section><h5><i>A</i> Assessment</h5>
+      ${p.measures.filter(m=>n.incl[m.k]).length ? `<p><b>Scores:</b> ${p.measures.filter(m=>n.incl[m.k]).map(m=>{ const s = m.series, z = s[s.length-1]; return `${m.k} (${MEASFULL[m.k]}) ${z[1]} (${band(m.k,z[1]).toLowerCase()}, ${fmtShort(z[0])}${s.length>1?`; first ${s[0][1]}`:""})`; }).join("; ")}.</p>` : ""}
+      <ul>${p.plan.goals.map((g,i)=>{ const st = n.goals[g.k]; return `<li>Goal ${i+1}, ${esc(g.short.toLowerCase())}: ${st.st ? `<b>${st.st}</b>${st.line?`. ${esc(st.line)}`:""}` : blank("Not marked")}</li>`; }).join("")}</ul>
+      <p><b>Process of change (Traditional Islamically Integrated Psychotherapy, TIIP):</b> ${esc(phaseNote(n.phase))}${n.phase!==p.plan.phase?` <span class="chg">(plan: ${esc(phaseNote(p.plan.phase))})</span>`:""}.</p>
+      <p>${impression(p,n).trim() ? esc(impression(p,n)) : blank("Clinical impression not written yet")}</p>
+    </section>
+    <section><h5><i>P</i> Plan</h5>
+      <p><b>Next session:</b> ${next ? `${fmtDate(next.date)}, ${fmtTime(next.time)}, ${next.mode==="video"?"video":"in person"} (session ${p.session+1}).` : n.noBook.trim() ? `Not booked: ${esc(n.noBook)}` : blank("Not booked")}</p>
+      <p><b>Focus:</b> ${n.focus.length||n.focusNote.trim() ? esc(n.focus.map(glossText).concat(n.focusNote.trim()?[n.focusNote.trim()]:[]).join("; "))+"." : blank("Not set")}</p>
+      <p><b>Homework:</b> ${n.hwNext.length ? esc(n.hwNext.map(h=>(n.hwCustom||[]).some(c=>c.t===h.t) ? h.t : glossText(h.t)).join("; "))+"." : blank("None assigned")}</p>
+      ${p.plan.talk ? `<p><b>Treatment plan question:</b> ${n.talkDone ? `discussed ${esc(p.first)}'s question about Goal ${gnum(p,p.plan.talk.goal)}.` : blank("Not yet discussed")}</p>` : ""}
+      <p><b>Treatment plan:</b> ${n.planChange==="none"?"No changes.":n.planChange==="update"?"Plan to be updated.":"Plan review to follow"+(p.plan.reviewDue?` (${esc(p.plan.reviewDue)})`:"")+"."}</p>
+    </section>
+    ${n.addenda.map(a=>`<div class="add"><b>Addendum, ${fmtDT(new Date(a.at))}, ${esc(c.short)}:</b> ${esc(a.text)}</div>`).join("")}
+    ${n.returned && n.status!=="signed" ? `<div class="add"><b>Sent back by ${esc(c.sup)}:</b> ${esc(n.returned)}</div>` : ""}
+    <div class="sig">${sig}</div>
+  </article>`;
+}
+function lastPane(p){
+  const l = p.last;
+  return `<div class="ref">
+    <div class="eyebrow">Signed note · read only</div>
+    <h4>Previous session · ${fmtDate(l.date)}</h4>
+    <p class="small muted">${l.mode==="video"?"Video":"In person"} · ${esc(l.by)}</p>
+    <div><div class="k">S</div><p>${esc(l.S)}</p></div>
+    <div><div class="k">O</div><p>${MSE.filter(d=>(l.mse[d.k]||[]).length).map(d=>`${d.name}: ${esc((l.mse[d.k]||[]).map(mseLow).join(", "))}`).join(". ")}. Risk: ${esc(l.risk.toLowerCase())}.</p><p style="margin-top:4px">Interventions: ${esc(l.ivx.map(txNote).join("; "))}.</p></div>
+    <div><div class="k">A</div><p>${esc(l.A)}</p><ul style="margin:4px 0 0;padding-left:18px">${p.plan.goals.map((g,i)=>`<li>Goal ${i+1}: ${esc(l.goals[g.k])}</li>`).join("")}</ul></div>
+    <div><div class="k">P</div><p>${esc(l.next)}</p><p style="margin-top:4px">Homework: ${esc(glossText(l.homework.map(h=>h.t).join("; ")))}.</p></div>
+    ${spec(`<b>Previous session tab.</b> The last signed note, read only, so the clinician never leaves the page. Mental status in Objective starts from it. Interventions are never copied from it; each session's are picked fresh. The screen says “previous session” rather than its number.`)}
+  </div>`;
+}
+function planPane(p){
+  const pl = p.plan;
+  return `<div class="ref">
+    <div class="eyebrow">Treatment plan v${pl.version} · signed ${fmtShort(pl.signedOn)}${pl.cosignBy?` · co-signed by ${esc(pl.cosignBy)}`:""}</div>
+    <h4>${esc(p.dx[0])} ${esc(p.dx[1])}</h4>
+    <p class="small muted">${esc(pl.freq)} · about ${pl.sessions} sessions · ${esc(PHASES.find(x=>x.k===pl.phase).name)}</p>
+    ${pl.goals.map((g,i)=>`<div><div class="k">Goal ${i+1} ${areaTags(g.areas)}</div><p>“${esc(g.goal)}”</p>
+      <ul style="margin:4px 0;padding-left:18px">${g.steps.map(s=>`<li>${esc(s[0])} <span class="faint">· by session ${s[1]}</span></li>`).join("")}</ul>
+      <p class="small muted">Interventions: ${esc(g.tx.map(txNote).join("; "))}</p></div>`).join("")}
+    ${spec(`<b>Treatment plan tab.</b> The current signed version (KCEDT-110). Goals, steps and interventions here drive the goal tags in S, the intervention list in O, the goal cards in A and the focus and homework lists in P.`)}
+  </div>`;
+}
+
+function finishLine(n){ if(!n.signedMs) return ""; const t = Math.round(n.signedMs/1000); return `<div class="finish"><b>Signed in ${Math.floor(t/60)} min ${t%60} s.</b><span class="muted">On time: 9 of your last 10 notes (sample figure).</span></div>`; }
+
+/* ---------- dock ---------- */
+function renderDock(){
+  const dock = document.getElementById("dock");
+  if(view()!=="note"){ dock.hidden = true; return; }
+  dock.hidden = false;
+  const p = P(), n = N(), c = C(), ck = checks();
+  if(n.status!=="draft" && n.status!=="returned"){
+    dock.innerHTML = `<div class="wrap"><div class="due">${n.status==="cosign" ? `<b>Waiting for ${esc(c.sup)}</b> to co-sign` : `<b>Signed and locked.</b> Changes go in an addendum.`}</div></div>`;
+    return;
+  }
+  const due = dueAt(p,n), h = hoursLeft(due);
+  const dueTxt = h>=0 ? `Sign by <b>${fmtDT(due)}</b> · ${spanText(h)} left` : `<b>${spanText(h)} past the 24-hour mark.</b> The clinical director is told at 72 hours (${fmtDT(new Date(due.getTime()+48*3600e3))}).`;
+  dock.innerHTML = `<div class="wrap">
+    <div class="due ${h<0?"late":""}">${dueTxt} · <span id="dockLeft">${minsLeft(ck)}</span></div>
+    <div class="acts"><button type="button" class="btn" data-act="saveDraft">Save draft</button><button type="button" class="btn primary" data-act="sign">${c.intern ? `Sign and send to ${esc(c.sup)}` : "Sign and lock"}</button></div>
+    ${S.missing && S.missing.length ? `<div class="missing" role="alert"><b>Before you sign:</b><ul>${S.missing.map(([k,t,sub])=>`<li><a href="#note" data-act="goStep" data-k="${k}"${sub ? ` data-sub="${sub}"` : ""}>${k==="H" ? "Session details" : (STEP_DEF[k]||{}).short || k}</a> · ${esc(t)}</li>`).join("")}</ul></div>` : ""}
+  </div>`;
+}
+function softRefresh(){ /* typing: refresh the step bar, review note, drafts and dock without rebuilding the form */
+  const p = P(), n = N(), ck = checks();
+  const sb = document.getElementById("stepbar"); if(sb) sb.innerHTML = stepBarInner(p, n, stepOrder(n), curStep(n), ck);
+  const rd = document.getElementById("reviewDoc"); if(rd) rd.innerHTML = docPane(p, n);
+  const ad = document.getElementById("aDraft"); if(ad) ad.textContent = composeA(p, n);
+  if(S.missing) S.missing = ck.m;
+  renderDock();
+}
+
+/* ---------- build spec view ---------- */
+function buildView(){
+  const rows = [
+    ["Layout",[
+      ["English in the note","Glossary of TIIP terms, prayers and acronyms","The note is part of the legal record. Structured parts print with English: TIIP areas (Ihsas (emotions)), phases with the patient's side, intervention names (RIDA (Recognize, Identify, Decouple, Alternative formulation)), score names, the C-SSRS, A&O, billing codes and place of service. Plan steps and suggested homework print with English too. What the clinician types (notes, observations, goal lines, an edited impression, focus) is left as written, Arabic terms included, and nothing is checked before signing (Dec 1)."],
+      ["Guided steps","What is still needed","Five screens named for the parts of the note, one question each: Subjective (what happened during the session), Objective (mental status, then safety), Assessment (goals), Plan (what's next), then Review and sign. A progress bar and step list show what's done; Back and Next move between steps, and any step opens from the list."],
+      ["Show everything","Clinician's choice","One switch shows all five steps on one page, for clinicians who prefer the full form. Remembered per clinician."],
+      ["Before you start","Portal, plan and the previous note","Scores with trends, the patient's goal ratings, last week's homework with portal ticks, what the previous session planned, the plan's phase and review date, and any “I'd like to talk about this” request. Beside the steps on wide screens; a folded card above them on phones."],
+      ["Session types","Clinician; plan review suggested when due","Routine follow-up; crisis session (opens on Objective with safety at the top); plan review (the patient's goal ratings on the Assessment step; “Start the plan review” pre-selected)."],
+      ["Suggest, then confirm","Today's notes, the plan, the portal","Goal progress, focus and homework arrive filled in, each with Looks right / Change; “Accept all” confirms a step's suggestions together. The write-up and the impression are drafted automatically and can be edited."],
+      ["Required to sign","Compliance rules","Notes, interventions, mental status, the safety question, confirmed goal progress, and the next session. Optional: focus, process of change, observations, the talk request. All portal scores go in the note."],
+      ["Time and finish","Note timer","“About N min left” from what's still needed. After signing: “Signed in 3 min 40 s” and the clinician's on-time record (a sample figure here; the real one belongs on the clinician dashboard)."],
+      ["Dictation","Speech-to-text under a signed BAA (production)","A microphone button in the notes box. Not active in this mockup."]]],
+    ["Header",[
+      ["Date and times","Video session log; typed for in person","Minutes set the suggested code: 16–37 → 90832, 38–52 → 90834, 53+ → 90837. The clinician can change it."],
+      ["Where the patient is (video)","Last confirmed state on the chart","Required each video session: the clinician ticks “Confirmed” and picks At home / Somewhere else. The state drives licensing rules (KCEDT-61, KCEDT-109); home or not sets the place of service."],
+      ["Who attended","Appointment","Patient; husband; wife; parent or guardian; other (named). Required for couples and family notes."],
+      ["Diagnosis","Treatment plan, signed version","Read-only in the note; changed in the plan."],
+      ["Billing","Note type, minutes, where the patient was, payer table","Video: patient at home → POS 10, somewhere else → POS 02; the modifier (95, GT or none) comes from the payer table, which billing keeps with one row per payer. In person: POS 11. Claims go out without waiting for the note."]]],
+    ["S · Subjective",[
+      ["Notes (freestyle)","Typed or dictated by the clinician","One free-text box with directions (the week, homework from the previous session, the goals, the patient's own words in quotation marks). Each line is read on its own; a quoted line stays word for word. Each line is tied to a goal from its words."],
+      ["Interventions used (required)","TIIP list, the patient's plan first","A pick-list with autocomplete, not a narrative: typing suggests TIIP interventions (planned first, with areas); Enter, Tab or a click adds one as a chip. Anything not on the list is added as typed (“written in”). One-tap chips for planned interventions not yet used. No “Same as previous session”: each session's interventions are picked fresh. The note lists them by TIIP area."],
+      ["Write-up (automatic)","Language model Americloud proposes and Khalil Center approves, under a signed BAA","Third person, past tense, from the notes only. Quotes word for word; adds nothing; goal number after its sentences; the clinician's Arabic terms and acronyms are kept as written. Shown and editable on the review screen; “Rewrite from my notes” if the notes change after an edit."]]],
+    ["O · Objective",[
+      ["Mental status","InSync's Mental Status Exam; the previous session","InSync's 17 findings and options, shown as one sentence that starts from the previous session. Tapping a phrase opens that finding's options; changes are flagged and print with “was …”. Sub-lists to come from InSync. Daily patterns optional; the other 16 needed to sign."],
+      ["Risk (required)","Clinician, asked fresh every session","Yes opens the C-SSRS screener (exact wording) and harm to others; level and reason required. Moderate/High: safety plan and same-day notice."],
+      ["Other observations","Typed","Optional."]]],
+    ["A · Assessment",[
+      ["Scores","Patient portal (KCEDT-41 schedule)","All included in the note. A one-line summary on the Assessment step; trends with sparklines in Before you start. CORE-10 reliable change at 6 points."],
+      ["Goal ratings","Portal, before a plan review","Shown when the patient has rated their goals (0–10)."],
+      ["Progress on each goal (required)","Today's notes; the treatment plan","Filled in from the notes (Progressing plus the lines tied to the goal) with Looks right / Change; asked directly when the notes say nothing. The line is optional. Previous session's status shown. Feeds the plan review."],
+      ["Process of change","Treatment plan's phase","Optional; shown as one line, same as the plan unless changed. Changing it prompts a plan update after signing."],
+      ["Impression","Drafted from scores, goals, ratings, phase and safety answer","Drafted automatically and kept up to date until the clinician presses Edit; “Use the draft instead” goes back."]]],
+    ["P · Plan",[
+      ["Next session","Booking system","Shows the booked visit, or books one from the note (date suggested from the plan's frequency), or a reason for not booking."],
+      ["Plan review due","Treatment plan (12 sessions or 90 days)","Banner; pre-selects “Start the plan review after signing” (KCEDT-110 §8)."],
+      ["Patient asked to talk","Portal “I'd like to talk about this”","Shown in Before you start and on the Plan step; marking it discussed is optional."],
+      ["Focus next time","Treatment plan goal steps","Optional. Suggested: the next goal step due (or one from a goal that isn't progressing), with Looks right / Change."],
+      ["Homework","Portal ticks; today's interventions","Suggested: last week's items not ticked off, plus one per intervention used, with Looks right / Change. On signing (or co-signing), the list goes to the patient's portal as a checklist they can tick off. The note itself stays hidden."],
+      ["Plan changes","Clinician","No changes / update the plan / start the review. Opens that screen after signing."]]],
+    ["Signing",[
+      ["Sign and lock","Clinician","Required items listed if missing. 24-hour deadline with a countdown; red after 24 hours; clinical director told at 72. Locked after signing; later changes are signed addenda."],
+      ["Co-sign","Supervisor's queue","Interns and pre-licensed clinicians: final only when co-signed, within 3 business days; can be sent back with a comment."]]]
+  ];
+  const qs = [
+    ["Interventions in the note","Interventions are picked in Subjective from an autocomplete list (TIIP interventions, the patient's planned ones first), one item each, not a narrative. Anything not on the list can be added as typed and is marked “written in”; the note lists them by TIIP area, then “Other (written in)”. This replaces the method names (CBT, ERP and so on) in KCEDT-35 §3 item 6.","Update KCEDT-35 §3 item 6."],
+    ["Scores under Assessment","Portal scores, trend lines and change sit in Assessment, next to the goal progress, rather than in Objective.","Update KCEDT-35 §3, which still lists them under Objective."],
+    ["The writing model","Americloud proposes a language model already covered by a BAA they hold, and Khalil Center approves it. No patient text goes to any model until that BAA is signed. Until then the write-up buttons can stay off.","Americloud to name the model and the BAA that covers it."],
+    ["Homework in the portal","Once the note is signed (or co-signed, for interns), the homework list shows in the patient's portal as a checklist they can tick off during the week. Anything not ticked off is suggested again in the next note's Plan. There is no separate homework check-in in S; the clinician covers it in the freestyle notes. The note itself stays hidden (KCEDT-35 §6).",""],
+    ["Telehealth billing","Billing keeps a payer table with each payer's video modifier (95, GT or none). For video sessions the note asks whether the patient was at home: at home → POS 10, somewhere else → POS 02. In person stays POS 11.","Billing to fill in the payer table."],
+    ["Mental status from InSync","The Objective section uses InSync's Mental Status Exam as it is set up today: 17 findings with the same options. A few of InSync's normal / abnormal flags look odd and would carry over: “rational” (thought process), “abstract” (thought content) and “spontaneous” (speech) are marked abnormal, and “concrete” is marked normal.","Review those flags. Americloud to pull InSync's sub-lists (weight, hygiene, delusions, hallucinations, A&O times 3, daily patterns)."],
+    ["English in the legal record","The SOAP note is part of the legal file. Built-in wording never stays Arabic-only or an acronym: the note adds English to TIIP areas, phases, interventions, score names, the screener, orientation, billing, plan steps and suggested homework. What the clinician types is left as written, Arabic terms included, with no check before signing (Dec 1). Translations come from the KCEDT-110 Starter Plans.","Clinical director to approve the glossary wording (for example 'Aql = cognition, Nafs = behavior, Ruh = spirit, Ihsas = emotions)."],
+    ["Required to sign","Only what's needed to sign: notes, interventions, mental status, the safety question, confirmed goal progress, and the next session. Focus, process of change, observations and the talk request are optional; every portal score goes in the note. This is shorter than the KCEDT-35 list (which required focus and a written impression).","Clinical director to confirm the shorter required list."],
+    ["Couples and family versions","Not in this build. They get their own mockup after Americloud's first build. Outline so far: same layout, “who attended” required, goals for the shared plan and for each person, and a spouse's private safety answers never pulled into a joint note.","Separate mockup, later."]
+  ];
+  return `<div class="spec-h"><h1>Build spec for the session note</h1><p>What each part of the progress note pulls in and what it does, for the Americloud team. Decisions come from KCEDT-35 (session notes, Nov 14), KCEDT-110 (treatment plans, Nov 14–28) and the decisions of Nov 30 at the bottom of this page. Turn on <b>Build notes</b> to see the same detail beside each field on the Progress note screen.</p></div>
+    <div class="loop">
+      <div class="card node"><span class="src appt">Booking</span><b>Appointment</b><p>Date, times, video or in person, who attended, next session.</p></div>
+      <div class="card node"><span class="src last">Last session</span><b>Last signed note</b><p>Homework, mental status, interventions.</p></div>
+      <div class="card node core"><span class="src appt">This note</span><b>Progress note</b><p>Fragments become prose; checkboxes become sentences; goals get rated.</p></div>
+      <div class="card node"><span class="src plan">Treatment plan</span><b>Goals and phase</b><p>Goals, steps, interventions, phase, diagnosis, frequency, review due.</p></div>
+      <div class="card node"><span class="src portal">Portal</span><b>What the patient did</b><p>Scores, goal ratings, homework ticks (shown in P), “I'd like to talk about this”.</p></div>
+    </div>
+    <p class="small muted" style="margin:-6px 0 16px">After signing, the note feeds back: homework goes to the patient's portal, and anything not ticked off is suggested again next time; goal ratings and phase feed the plan review; the code goes to the claim.</p>
+    <div class="card tblwrap"><table class="tbl"><thead><tr><th>Field</th><th>Pulled from</th><th>What it does</th></tr></thead><tbody>
+      ${rows.map(([g,rs])=>`<tr class="grp"><td colspan="3">${esc(g)}</td></tr>`+rs.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")).join("")}
+    </tbody></table></div>
+    <h2 style="margin-top:26px">Decisions, Nov 30</h2>
+    <p class="small muted" style="margin-top:4px">The questions this mockup raised, now settled. Where something is still owed, it says who owes it.</p>
+    <div class="qs">${qs.map((q,i)=>`<div class="card"><b>${i+1}. ${esc(q[0])}</b><p>${esc(q[1])}</p>${q[2] ? `<p class="todo"><span class="pill plain warn">To do</span> ${esc(q[2])}</p>` : ""}</div>`).join("")}</div>`;
+}
+
+/* ===================== Events ===================== */
+function suggestGoal(text, pt){
+  const t = " "+text.toLowerCase()+" ", p = pt || P();
+  let best = null, score = 0;
+  p.plan.goals.forEach(g=>{ const s = g.words.reduce((a,w)=>a+(t.includes(w)?1:0),0); if(s>score){ score = s; best = g.k; } });
+  return best;
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const a = b.dataset.act, n = N(), p = P();
+  const go = (k, sub) => { n.step = k; S.mseEdit = null; save(); render(); const top = (sub && document.getElementById(sub)) || document.getElementById("stepbar"); if(top) top.scrollIntoView({behavior:"smooth", block:"start"}); };
+  if(a==="goStep"){ e.preventDefault(); const k = b.dataset.k;
+    if(k==="H"){ setOpen("sec-H", true); save(); render(); window.scrollTo({top:0, behavior:"smooth"}); return; }
+    const sub = b.dataset.sub;
+    if(S.showAll){ const el = (sub && document.getElementById(sub)) || document.getElementById("step-"+k); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); return; }
+    go(k, sub); return; }
+  if(a==="toast"){ toast(b.dataset.msg); return; }
+  if(a==="dictate"){ toast("In Khalil Care this starts dictation (speech to text through a service covered by a signed BAA)."); return; }
+  if(a==="brief"){ S.briefOpen = !S.briefOpen; render(); return; }
+  if(a==="briefShow"){ S.briefOpen = true; render(); const el = document.getElementById("brief"); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); return; }
+  if(a==="editTimes"){ n.editTimes = true; save(); render(); return; }
+  if(a==="mseEdit"){ const k = b.dataset.k; S.mseEdit = k && S.mseEdit!==k ? k : null; render(); return; }
+  if(a==="mseLast"){ n.mse = JSON.parse(JSON.stringify(p.last.mse)); n.mseFrom = "last"; save(); render(); toast(`Copied from the previous session. Change anything that's different.`); return; }
+  if(a==="mseAll"){ const id = "mse-all-"+b.dataset.k; setOpen(id, !isOpen(id,false)); save(); render(); return; }
+  if(a==="mseNorm"){ n.mse = Object.assign({}, n.mse, Object.fromEntries(MSE_REQ.map(d=>[d.k,[d.norm]]))); n.mseFrom = "norm"; save(); render(); return; }
+  if(a==="ivPick" || a==="ivAdd"){ ivAddItem(b.dataset.v); return; }
+  if(a==="ivDel"){ ivUsed(n).splice(+b.dataset.i, 1); save(); render(); const el = document.getElementById("ivIn"); if(el) el.focus(); return; }
+  if(a==="book"){ if(!n.book.date || !n.book.time){ toast("Pick a date and a time first."); return; } n.booked = {date:n.book.date, time:n.book.time, mode:p.mode, how:`Booked from this note by ${C().short}`}; save(); render(); toast(`Booked: ${fmtDate(n.book.date)}, ${fmtTime(n.book.time)}.`); return; }
+  if(a==="unbook"){ n.booked = null; save(); render(); return; }
+  if(a==="addHw"){ const el = document.getElementById("newHw"); const t = el && el.value.trim(); if(t){ n.hwCustom.push({t, g:suggestGoal(t)}); n.hwNext.push({t, g:suggestGoal(t)}); save(); render(); } return; }
+  if(a==="saveDraft"){ save(); toast("Draft saved. It doesn't count as signed."); return; }
+  if(a==="cosign"){ n.status = "signed"; n.cosignedAt = new Date(NOW.getTime()+20*3600e3).toISOString(); save(); render(); toast(`Co-signed by ${C().sup}.`); return; }
+  if(a==="sendBack"){ const el = document.getElementById("backNote"); const t = el && el.value.trim(); if(!t){ toast("Write a comment first."); return; } n.status = "returned"; n.returned = t; save(); render(); toast(`Sent back to ${C().short}.`); return; }
+  if(a==="addendum"){ const el = document.getElementById("addText"); const t = el && el.value.trim(); if(!t){ toast("Write the addendum first."); return; } n.addenda.push({at:new Date(NOW.getTime()+3600e3).toISOString(), text:t}); save(); render(); toast("Addendum signed and added."); return; }
+  if(a==="goalOk"){ const g = goalOf(p, b.dataset.k), sg = goalSugg(p, n, g); if(sg) n.goals[g.k] = {st:sg.st, line:sg.line, ok:true}; if(S.missing) S.missing = checks().m; save(); render(); return; }
+  if(a==="goalChange"){ const k = b.dataset.k, g = n.goals[k]; S.goalEdit[k] = true; if(g && !g.st){ const sg = goalSugg(p, n, goalOf(p, k)); if(sg){ g.st = sg.st; g.line = sg.line; } } render(); return; }
+  if(a==="goalDone"){ const k = b.dataset.k, g = n.goals[k]; if(!g || !g.st){ toast("Pick Progressing, No change or Worse first."); return; } g.ok = true; S.goalEdit[k] = false; save(); render(); return; }
+  if(a==="acceptAll"){
+    if(b.dataset.k==="goals") p.plan.goals.forEach(g=>{ const x = n.goals[g.k]; if(!(x && x.ok) && !S.goalEdit[g.k]){ const sg = goalSugg(p, n, g); if(sg) n.goals[g.k] = {st:sg.st, line:sg.line, ok:true}; } });
+    else { if(!(n.focusOk || n.focus.length || n.focusNote.trim())){ n.focus = [focusSugg(p, n).t]; n.focusOk = true; } if(!n.hwOk){ n.hwNext = hwSuggest(p, n).slice(0,3).map(h=>({t:h.t, g:h.g||null})); n.hwOk = true; } }
+    if(S.missing) S.missing = checks().m; save(); render(); toast("Accepted. Change anything that isn't right."); return; }
+  if(a==="focusOk"){ n.focus = [focusSugg(p, n).t]; n.focusOk = true; save(); render(); return; }
+  if(a==="focusChange"){ S.focusEdit = true; render(); return; }
+  if(a==="focusDone"){ S.focusEdit = false; n.focusOk = true; save(); render(); return; }
+  if(a==="hwOk"){ n.hwNext = hwSuggest(p, n).slice(0,3).map(h=>({t:h.t, g:h.g||null})); n.hwOk = true; save(); render(); return; }
+  if(a==="hwChange"){ S.hwEdit = true; render(); return; }
+  if(a==="hwDone"){ S.hwEdit = false; n.hwOk = true; save(); render(); return; }
+  if(a==="editA"){ n.A = composeA(p, n); n.Aedited = true; S.editA = true; save(); render(); const el = document.getElementById("aText"); if(el) el.focus(); return; }
+  if(a==="useDraft"){ n.Aedited = false; n.A = ""; S.editA = false; save(); render(); return; }
+  if(a==="editS"){ n.S = writeup(p, n); n.Sjot = n.jot; n.Sedited = true; S.editS = true; save(); render(); const el = document.getElementById("sText"); if(el) el.focus(); return; }
+  if(a==="rewriteS"){ n.Sedited = false; n.S = ""; S.editS = false; save(); render(); return; }
+  if(a==="sign"){
+    const ck = checks();
+    if(ck.m.length){ S.missing = ck.m; if(!S.showAll && curStep(n)!=="review") go("review"); else renderDock(); return; }
+    n.S = writeup(p, n); n.Sedited = true; n.Sjot = n.jot; n.A = impression(p, n); n.Aedited = true;
+    n.signedMs = Date.now() - (n.openedAt || Date.now());
+    S.missing = null; n.signedAt = NOW.toISOString(); n.status = C().intern ? "cosign" : "signed"; n.returned = null; save(); render(); window.scrollTo({top:0, behavior:"smooth"});
+    toast(C().intern ? `Signed and sent to ${C().sup}.` : "Signed and locked."); return;
+  }
+  if(a==="unlock"){ n.status = "draft"; n.signedAt = null; n.cosignedAt = null; n.addenda = []; n.signedMs = null; n.openedAt = Date.now(); n.step = "review"; save(); render(); return; }
+});
+document.addEventListener("change", e=>{
+  const el = e.target, f = el.dataset.f; if(!f) return;
+  const n = N(), p = P();
+  if(f==="locOk") n.locOk = el.checked;
+  else if(f==="ptHome") n.ptHome = el.value;
+  else if(f==="att"){ const v = el.dataset.v; n.attended = el.checked ? [...n.attended, v] : n.attended.filter(x=>x!==v); }
+  else if(f==="mse"){ const d = MSE.find(x=>x.k===el.dataset.k), v = el.dataset.v; let cur = n.mse[d.k]||[];
+    if(d.single) cur = [v];
+    else if(el.checked){ cur = v===d.norm ? [v] : [...cur.filter(x=>x!==d.norm), v]; }
+    else cur = cur.filter(x=>x!==v);
+    n.mse[d.k] = cur; if(!n.mseFrom) n.mseFrom = "custom"; }
+  else if(f==="risk"){ n.risk = el.value; if(el.value==="none"){ n.riskLevel = null; } }
+  else if(f==="cssrs") n.cssrs[el.dataset.i] = el.value;
+  else if(f==="others") n.others = el.value;
+  else if(f==="riskLevel") n.riskLevel = el.value;
+  else if(f==="incl") n.incl[el.dataset.k] = el.checked;
+  else if(f==="gst"){ const g = n.goals[el.dataset.k]; g.st = el.value; g.ok = true; }
+  else if(f==="type"){ n.type = el.value; if(el.value==="review") n.planChange = "review"; if(el.value==="crisis") n.step = "seem"; }
+  else if(f==="phase"){ n.phase = el.value; if(el.value!==p.plan.phase && n.planChange==="none") n.planChange = "update"; }
+  else if(f==="talkDone") n.talkDone = el.checked;
+  else if(f==="focus"){ const v = el.dataset.v; n.focus = el.checked ? [...n.focus, v] : n.focus.filter(x=>x!==v); }
+  else if(f==="hwNext"){ const v = el.dataset.v; n.hwNext = el.checked ? [...n.hwNext, {t:v, g:el.dataset.g||null}] : n.hwNext.filter(x=>x.t!==v); }
+  else if(f==="planChange") n.planChange = el.value;
+  else return;
+  if(S.missing) S.missing = checks().m;
+  save(); render();
+});
+document.addEventListener("input", e=>{
+  const el = e.target, t = el.dataset.t; if(!t) return;
+  const n = N(), p = P();
+  if(t==="S"){ n.S = el.value; n.Sedited = true; }
+  else if(t==="A"){ n.A = el.value; n.Aedited = true; }
+  else if(t==="obs") n.obs = el.value;
+  else if(t==="riskWhy") n.riskWhy = el.value;
+  else if(t==="jot"){ n.jot = el.value; const ji = document.getElementById("jotInfo"); if(ji) ji.textContent = jotInfo(p, n); }
+  else if(t==="mseDet"){ (n.mseDet || (n.mseDet = {}))[el.dataset.k+":"+el.dataset.v] = el.value; }
+  else if(t==="gline") n.goals[el.dataset.k].line = el.value;
+  else if(t==="start"||t==="end"){ n[t] = el.value; const min = minutes(n), c = cpt(min); const mo = document.getElementById("minOut"); if(mo) mo.textContent = min+" min"; const co = document.getElementById("cptOut"); if(co) co.textContent = c.code; const cw = document.getElementById("cptWhy"); if(cw) cw.textContent = c.why+posWhy(p,n); const cs = document.getElementById("cptSum"); if(cs) cs.textContent = c.code; const ts = document.getElementById("timeSum"); if(ts) ts.textContent = `${fmtTime(n.start)}–${fmtTime(n.end)} (${min} min)`; }
+  else if(t==="bookDate") n.book.date = el.value;
+  else if(t==="bookTime") n.book.time = el.value;
+  else if(t==="noBook") n.noBook = el.value;
+  else if(t==="focusNote") n.focusNote = el.value;
+  else return;
+  save(); softRefresh();
+});
+/* autocomplete keys in the interventions box: arrows move, Enter or Tab picks, Escape closes */
+document.addEventListener("keydown", e=>{
+  if(e.target.id!=="ivIn") return;
+  const el = e.target;
+  if(e.key==="Backspace" && !el.value && ivUsed(N()).length){ e.preventDefault(); ivUsed(N()).pop(); save(); render(); const ni = document.getElementById("ivIn"); if(ni) ni.focus(); return; }
+  if(!AC.items.length){ if(e.key==="Enter" && el.value.trim()){ e.preventDefault(); e.stopImmediatePropagation(); ivAddItem(el.value); } return; }
+  if(e.key==="ArrowDown"){ e.preventDefault(); AC.i = (AC.i+1) % AC.items.length; acPaint(); }
+  else if(e.key==="ArrowUp"){ e.preventDefault(); AC.i = (AC.i-1+AC.items.length) % AC.items.length; acPaint(); }
+  else if(e.key==="Enter" || e.key==="Tab"){ e.preventDefault(); e.stopImmediatePropagation(); ivAddItem(AC.items[AC.i]); }
+  else if(e.key==="Escape"){ acHide(); }
+});
+document.addEventListener("mousedown", e=>{ if(e.target.closest && e.target.closest(".acopt")) e.preventDefault(); });
+document.addEventListener("input", e=>{ if(e.target.id==="ivIn"){ acShow(P(), e.target); e.target.setAttribute("aria-expanded", AC.items.length ? "true" : "false"); } });
+document.addEventListener("click", e=>{ if(e.target.id==="ivBox"){ const el = document.getElementById("ivIn"); if(el) el.focus(); } });
+document.addEventListener("focusout", e=>{ if(e.target.id==="ivIn") setTimeout(()=>{ if(!document.activeElement || document.activeElement.id!=="ivIn") acHide(); }, 150); });
+document.addEventListener("keydown", e=>{
+  if(e.key!=="Enter") return;
+  const id = e.target.id;
+  if(id==="newHw"){ e.preventDefault(); document.querySelector('[data-act="addHw"]').click(); }
+});
+document.addEventListener("change", e=>{ if(e.target.id==="showAll"){ S.showAll = e.target.checked; save(); render(); } });
+document.getElementById("who").addEventListener("change", e=>{ S.cur = e.target.value; S.missing = null; S.confirmRedo = false; S.mseEdit = null; S.goalEdit = {}; S.focusEdit = S.hwEdit = S.editA = S.editS = false; save(); render(); window.scrollTo({top:0}); });
+document.getElementById("specToggle").addEventListener("change", e=>{ S.spec = e.target.checked; save(); document.body.classList.toggle("show-spec", S.spec); });
+document.getElementById("resetBtn").addEventListener("click", ()=>{ S.notes = seedNotes(); S.missing = null; S.confirmRedo = false; S.fold = {}; S.mseEdit = null; S.goalEdit = {}; S.focusEdit = S.hwEdit = S.editA = S.editS = false; save(); render(); toast("Sample data reset."); });
+/* remember which sections and folds are open (toggle doesn't bubble, so listen in the capture phase) */
+document.addEventListener("toggle", e=>{ const d = e.target; if(d && d.tagName==="DETAILS" && d.id){ setOpen(d.id, d.open); save(); } }, true);
+window.addEventListener("hashchange", ()=>{ render(); window.scrollTo({top:0}); });
+render();
+</script>
